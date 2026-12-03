@@ -33,6 +33,8 @@ public class MenuItemMapper : IItemMapper
         public string? AvailableUntil { get; set; }
         public List<string>? Ingredients { get; set; }
         public string? Origin { get; set; }
+        public int? VolumeMl { get; set; }
+        public int? PortionGrams { get; set; }
     }
 
     private sealed class VatDto
@@ -206,7 +208,8 @@ public class MenuItemMapper : IItemMapper
                 availableFrom,
                 availableUntil,
                 dto.Ingredients,
-                origin);
+                origin,
+                dto.VolumeMl);
         }
 
         if (dto.Size is not null)
@@ -226,7 +229,8 @@ public class MenuItemMapper : IItemMapper
             availableFrom,
             availableUntil,
             dto.Ingredients,
-            origin);
+            origin,
+            dto.PortionGrams);
     }
 
     private static MenuItemDto CreateDto(MenuItem item)
@@ -275,10 +279,12 @@ public class MenuItemMapper : IItemMapper
                 dto.Size = drink.Size.ToString();
                 dto.IsHot = drink.IsHot;
                 dto.IsDecaf = drink.IsDecaf;
+                dto.VolumeMl = drink.VolumeMl;
                 break;
 
-            case Food:
+            case Food food:
                 dto.Kind = "food";
+                dto.PortionGrams = food.WeightGrams;
                 break;
 
             case Combo combo:

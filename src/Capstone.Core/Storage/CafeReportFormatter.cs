@@ -6,7 +6,7 @@ namespace Capstone.Core.Storage;
 
 public static class CafeReportFormatter
 {
-    public static string FormatReceipt(Order order)
+    public static string FormatReceipt(Order order, Money? convertedTotal = null)
     {
         ArgumentNullException.ThrowIfNull(order);
 
@@ -24,6 +24,10 @@ public static class CafeReportFormatter
             text.AppendLine($"{line.Quantity} x {line.Item.DisplayName}");
             if (line.CustomizationSummary.Length > 0)
                 text.AppendLine($"  {line.CustomizationSummary}");
+            foreach (var addon in line.AddonDetails.Where(detail => detail.Contains('+')))
+                text.AppendLine($"    {addon} {order.Currency}");
+            if (line.DiscountPercent > 0)
+                text.AppendLine($"    Item discount: -{line.DiscountPercent:0.##}%");
             text.AppendLine($"  {lineTotal:0.00} {order.Currency}");
         }
 
@@ -37,6 +41,11 @@ public static class CafeReportFormatter
         }
 
         text.AppendLine($"TOTAL: {order.Total:0.00} {order.Currency}");
+        if (convertedTotal is not null
+            && !string.Equals(convertedTotal.Currency, order.Currency, StringComparison.OrdinalIgnoreCase))
+        {
+            text.AppendLine($"TOTAL ({convertedTotal.Currency}): {convertedTotal.Amount:0.00} {convertedTotal.Currency}");
+        }
         text.AppendLine($"VAT included: {order.VatTotal:0.00} {order.Currency}");
         foreach (var vat in order.VatBreakdown.OrderBy(entry => entry.Key))
         {

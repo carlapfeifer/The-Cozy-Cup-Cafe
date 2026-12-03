@@ -86,6 +86,9 @@ public abstract class MenuItem : IItem, IPriced
     /// <summary>Estimated minutes needed to prepare this kind of menu item.</summary>
     public abstract int EstimatedPreparationMinutes { get; }
 
+    /// <summary>Portion size shown in ml for drinks or grams for food.</summary>
+    public abstract string PortionDisplay { get; }
+
     public abstract MenuItem WithAvailability(bool isAvailable);
     public abstract MenuItem WithPrice(Money price);
 
@@ -105,6 +108,21 @@ public abstract class MenuItem : IItem, IPriced
         ? ""
         : $"{AvailableFrom:HH:mm}–{AvailableUntil:HH:mm}";
 
+    public IReadOnlyList<string> MissingIngredients { get; internal set; } = Array.Empty<string>();
+
+    public bool IsAvailableNow => IsAvailableAt(TimeOnly.FromDateTime(DateTime.Now));
+
+    public string AvailabilityBadge =>
+        !IsAvailable
+            ? (MissingIngredients.Count > 0
+                ? $"Missing ingredient - {string.Join(", ", MissingIngredients)}"
+                : "SOLD OUT")
+            : IsAvailableNow
+                ? "Available"
+                : AvailabilityWindow.Length > 0
+                    ? $"Unavailable ({AvailabilityWindow})"
+                    : "Unavailable";
+
     public string OriginDisplay => Origin == ItemOrigin.SupplierBought ? "Supplier Bought" : "Made in House";
 
     private static readonly TimeOnly HalfPriceFrom = new(18, 0);
@@ -114,7 +132,7 @@ public abstract class MenuItem : IItem, IPriced
         var amount = this switch
         {
             Drink { Size: Size.Large } => Price.Amount * 1.20m,
-            Food when time >= HalfPriceFrom => Price.Amount * 0.50m,
+            Food when time >= HalfPriceFrom && IsAvailableAt(time) => Price.Amount * 0.50m,
             _ => Price.Amount
         };
 

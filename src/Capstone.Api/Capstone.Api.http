@@ -1,0 +1,39 @@
+@host = http://localhost:5047
+@key = {{$dotenv CAPSTONE_KEY}}
+
+### List all items
+GET {{host}}/items
+
+### Get one item
+GET {{host}}/items/cof-001
+
+### Add item (401 without key)
+POST {{host}}/items
+Content-Type: application/json
+
+{
+  "kind": "drink",
+  "id": "cof-test-1",
+  "displayName": "Test Latte",
+  "category": { "id": "cof", "name": "Coffee", "vatPercent": 11, "icon":"coffee", "displayColor": "#6F4E37"},
+  "price": { "amount": 14.5, "currency": "RON" },
+  "size": "Medium"
+}
+
+### Add item (201 with key)
+POST {{host}}/items
+Content-Type: application/json
+X-Api-Key: {{key}}
+
+{
+  "kind": "drink",
+  "id": "cof-test-1",
+  "displayName": "Test Latte",
+  "category": { "id": "cof", "name": "Coffee", "vatPercent": 11 },
+  "price": { "amount": 14.5, "currency": "RON" },
+  "size": "Medium"
+}
+
+### Delete item (204 with key)
+DELETE {{host}}/items/cof-test-1
+X-Api-Key: {{key}}

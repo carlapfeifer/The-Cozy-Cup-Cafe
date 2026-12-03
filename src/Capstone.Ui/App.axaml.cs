@@ -51,7 +51,8 @@ public partial class App : Application
                     exchangeRateProvider: null,
                     completedOrdersPath: completedOrdersPath,
                     reportsDirectory: reportsDir,
-                    inventoryPath: inventoryPath)
+                    inventoryPath: inventoryPath,
+                    menuPath: menuPath)
             };
         }
 

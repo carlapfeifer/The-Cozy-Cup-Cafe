@@ -1,4 +1,5 @@
 using Avalonia.Controls;
+using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
 using Capstone.Core.ViewModels;
@@ -30,21 +31,35 @@ public partial class MainWindow : Window
         }
     }
 
-    private void SelectMenuItem_Click(object? sender, RoutedEventArgs e)
+    private void CustomizeMenuItem_Click(object? sender, RoutedEventArgs e)
     {
+        e.Handled = true;
         if (sender is Button { DataContext: CafeMenuItem item }
             && DataContext is CatalogueViewModel viewModel)
+        {
+            viewModel.OpenDetailsForItemCommand.Execute(item);
+        }
+    }
+
+    private void MenuItemCard_PointerPressed(object? sender, PointerPressedEventArgs e)
+    {
+        if (e.Handled)
+            return;
+
+        if (sender is Border { DataContext: CafeMenuItem item }
+            && DataContext is CatalogueViewModel viewModel
+            && e.GetCurrentPoint((Control)sender).Properties.IsLeftButtonPressed)
         {
             viewModel.SelectMenuItemCommand.Execute(item);
         }
     }
 
-    private void SelectCategory_Click(object? sender, RoutedEventArgs e)
+    private void SelectCategoryTile_Click(object? sender, RoutedEventArgs e)
     {
-        if (sender is Button { DataContext: string category }
+        if (sender is Button { DataContext: CategoryTile tile }
             && DataContext is CatalogueViewModel viewModel)
         {
-            viewModel.SelectCategoryCommand.Execute(category);
+            viewModel.SelectCategoryTileCommand.Execute(tile);
         }
     }
 

@@ -43,7 +43,9 @@ public class Order
         MilkOption milk = MilkOption.Regular,
         SyrupOption syrup = SyrupOption.None,
         SugarOption sugar = SugarOption.None,
-        BreadOption bread = BreadOption.Standard)
+        BreadOption bread = BreadOption.Standard,
+        IEnumerable<string>? removedIngredients = null,
+        bool whippedCream = false)
     {
         ArgumentNullException.ThrowIfNull(item);
         ArgumentException.ThrowIfNullOrWhiteSpace(item.Price.Currency);
@@ -58,8 +60,24 @@ public class Order
                 nameof(item));
         }
 
+        var normalizedRemoved = item is not Combo && item.Origin == ItemOrigin.MadeInHouse && removedIngredients is not null
+            ? removedIngredients
+                .Where(s => !string.IsNullOrWhiteSpace(s))
+                .Select(s => s.Trim())
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .OrderBy(s => s, StringComparer.OrdinalIgnoreCase)
+                .ToArray()
+            : Array.Empty<string>();
+        var removedKey = string.Join("|", normalizedRemoved);
+
         var existingIndex = _lines.FindIndex(line =>
-            line.Item.Id == item.Id && line.Milk == milk && line.Syrup == syrup && line.Sugar == sugar && line.Bread == bread);
+            line.Item.Id == item.Id
+            && line.Milk == milk
+            && line.Syrup == syrup
+            && line.Sugar == sugar
+            && line.Bread == bread
+            && line.WhippedCream == whippedCream
+            && string.Equals(line.RemovedIngredientsKey, removedKey, StringComparison.OrdinalIgnoreCase));
         if (existingIndex >= 0)
         {
             var existingLine = _lines[existingIndex];
@@ -69,11 +87,14 @@ public class Order
                 milk,
                 syrup,
                 sugar,
-                bread);
+                bread,
+                existingLine.DiscountPercent,
+                existingLine.RemovedIngredients,
+                whippedCream);
             return;
         }
 
-        _lines.Add(new OrderLine(item, quantity, milk, syrup, sugar, bread));
+        _lines.Add(new OrderLine(item, quantity, milk, syrup, sugar, bread, 0m, normalizedRemoved, whippedCream));
     }
     
     public bool RemoveLine(string itemId)
@@ -107,7 +128,7 @@ public class Order
         if (line.Quantity == 1)
             _lines.RemoveAt(index);
         else
-            _lines[index] = new OrderLine(line.Item, line.Quantity - 1, line.Milk, line.Syrup, line.Sugar, line.Bread);
+            _lines[index] = new OrderLine(line.Item, line.Quantity - 1, line.Milk, line.Syrup, line.Sugar, line.Bread, line.DiscountPercent, line.RemovedIngredients, line.WhippedCream);
 
         return true;
     }
@@ -123,7 +144,7 @@ public class Order
         if (line.Quantity == 1)
             _lines.RemoveAt(index);
         else
-            _lines[index] = new OrderLine(line.Item, line.Quantity - 1, line.Milk, line.Syrup, line.Sugar, line.Bread);
+            _lines[index] = new OrderLine(line.Item, line.Quantity - 1, line.Milk, line.Syrup, line.Sugar, line.Bread, line.DiscountPercent, line.RemovedIngredients, line.WhippedCream);
 
         return true;
     }
@@ -148,6 +169,29 @@ public class Order
         DiscountPercent = percent;
     }
 
+    public bool ApplyLineDiscount(OrderLine line, decimal percent)
+    {
+        ArgumentNullException.ThrowIfNull(line);
+        if (percent < 0 || percent > 100)
+            throw new ArgumentOutOfRangeException(nameof(percent), "Discount must be between 0 and 100.");
+
+        var index = _lines.IndexOf(line);
+        if (index < 0)
+            return false;
+
+        _lines[index] = new OrderLine(
+            line.Item,
+            line.Quantity,
+            line.Milk,
+            line.Syrup,
+            line.Sugar,
+            line.Bread,
+            percent,
+            line.RemovedIngredients,
+            line.WhippedCream);
+        return true;
+    }
+
     public void SetServiceDetails(ServiceMode serviceMode, PaymentMethod paymentMethod)
     {
         if (!Enum.IsDefined(serviceMode))
@@ -159,12 +203,19 @@ public class Order
         PaymentMethod = paymentMethod;
     }
 
-    /// <summary>The price of one unit of this line at the time of the order (size and time rules applied).</summary>
+    /// <summary>The price of one unit of this line at the time of the order (size, time, add-ons, and item discount applied).</summary>
     public decimal UnitPriceOf(OrderLine line)
     {
         ArgumentNullException.ThrowIfNull(line);
-        return line.Item.FinalPrice(TimeOnly.FromDateTime(PlacedAt))
-               + line.CustomizationSurcharge;
+        var rawUnit = line.Item.FinalPrice(TimeOnly.FromDateTime(PlacedAt))
+                      + line.CustomizationSurcharge;
+        if (line.DiscountPercent <= 0m)
+            return rawUnit;
+
+        return Math.Round(
+            rawUnit * (1m - line.DiscountPercent / 100m),
+            2,
+            MidpointRounding.AwayFromZero);
     }
 
     /// <summary>Sum of all lines at their order-time prices, before the discount. 0 for an empty order.</summary>

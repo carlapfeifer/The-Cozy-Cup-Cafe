@@ -26,11 +26,12 @@
     "isHot": true,
     "isFeatured": true,
     "ingredients": [
-      "Espresso",
-      "Steamed Milk",
-      "Milk Foam"
+      "Double Espresso (36–40 ml / ~18–20 g ground coffee)",
+      "Steamed Milk (260–280 ml)",
+      "Milk Foam (15–20 ml)"
     ],
-    "origin": "MadeInHouse"
+    "origin": "MadeInHouse",
+    "volumeMl": 325
   },
   {
     "id": "cof-002",
@@ -56,10 +57,11 @@
     "isAvailable": true,
     "isHot": true,
     "ingredients": [
-      "Espresso Roast Coffee Beans",
+      "Espresso Roast Coffee Beans (9–10 g ground -> 18–20 ml shot)",
       "Filtered Water"
     ],
-    "origin": "MadeInHouse"
+    "origin": "MadeInHouse",
+    "volumeMl": 20
   },
   {
     "id": "cof-003",
@@ -87,12 +89,13 @@
     "isAvailable": true,
     "isHot": true,
     "ingredients": [
-      "Espresso",
-      "Dark Chocolate Sauce",
-      "Steamed Milk",
-      "Whipped Cream"
+      "Double Espresso (36–40 ml)",
+      "Dark Chocolate Sauce (25–30 ml)",
+      "Steamed Milk (180–200 ml)",
+      "Whipped Cream (25–30 g)"
     ],
-    "origin": "MadeInHouse"
+    "origin": "MadeInHouse",
+    "volumeMl": 260
   },
   {
     "id": "cof-004",
@@ -120,12 +123,13 @@
     "isAvailable": true,
     "isHot": true,
     "ingredients": [
-      "Espresso",
-      "Steamed Milk",
-      "Dense Milk Foam",
-      "Cocoa Powder"
+      "Double Espresso (36–40 ml)",
+      "Steamed Milk (100–120 ml)",
+      "Dense Milk Foam (60–80 ml)",
+      "Cocoa Powder (pinch)"
     ],
-    "origin": "MadeInHouse"
+    "origin": "MadeInHouse",
+    "volumeMl": 220
   },
   {
     "id": "cof-005",
@@ -151,10 +155,11 @@
     "isAvailable": true,
     "isHot": true,
     "ingredients": [
-      "Espresso",
-      "Hot Water"
+      "Double Espresso (36–40 ml)",
+      "Hot Water (240–280 ml)"
     ],
-    "origin": "MadeInHouse"
+    "origin": "MadeInHouse",
+    "volumeMl": 300
   },
   {
     "id": "cof-006",
@@ -182,10 +187,165 @@
     "isAvailable": true,
     "isHot": true,
     "ingredients": [
-      "Double Ristretto",
-      "Steamed Whole Milk"
+      "Double Ristretto (30–35 ml / ~18–20 g ground coffee)",
+      "Steamed Whole Milk (150–170 ml microfoam)"
     ],
-    "origin": "MadeInHouse"
+    "origin": "MadeInHouse",
+    "volumeMl": 195
+  },
+  {
+    "id": "cof-007",
+    "sku": "COF-RIST-S",
+    "displayName": "Ristretto",
+    "category": {
+      "id": "cof",
+      "name": "Coffee",
+      "vatPercent": 11,
+      "icon": "coffee",
+      "displayColor": "#6F4E37"
+    },
+    "vat": {
+      "dineInPercent": 11,
+      "takeawayPercent": 21
+    },
+    "price": {
+      "amount": 10.0,
+      "currency": "RON"
+    },
+    "size": "Small",
+    "allergens": [],
+    "isAvailable": true,
+    "isHot": true,
+    "ingredients": [
+      "Concentrated Espresso (15–20 ml / ~9–10 g ground coffee)"
+    ],
+    "origin": "MadeInHouse",
+    "volumeMl": 20
+  },
+  {
+    "id": "cof-008",
+    "sku": "COF-DBL-S",
+    "displayName": "Double Espresso",
+    "category": {
+      "id": "cof",
+      "name": "Coffee",
+      "vatPercent": 11,
+      "icon": "coffee",
+      "displayColor": "#6F4E37"
+    },
+    "vat": {
+      "dineInPercent": 11,
+      "takeawayPercent": 21
+    },
+    "price": {
+      "amount": 12.5,
+      "currency": "RON"
+    },
+    "size": "Small",
+    "allergens": [],
+    "isAvailable": true,
+    "isHot": true,
+    "ingredients": [
+      "Double Espresso Shot (36–40 ml / ~18–20 g ground coffee)"
+    ],
+    "origin": "MadeInHouse",
+    "volumeMl": 40
+  },
+  {
+    "id": "cof-009",
+    "sku": "COF-FILT-M",
+    "displayName": "Filter Coffee",
+    "category": {
+      "id": "cof",
+      "name": "Coffee",
+      "vatPercent": 11,
+      "icon": "coffee",
+      "displayColor": "#6F4E37"
+    },
+    "vat": {
+      "dineInPercent": 11,
+      "takeawayPercent": 21
+    },
+    "price": {
+      "amount": 11.5,
+      "currency": "RON"
+    },
+    "size": "Medium",
+    "allergens": [],
+    "isAvailable": true,
+    "isHot": true,
+    "ingredients": [
+      "Brewed Arabica Coffee (18–20 g medium-ground)",
+      "Filtered Water (300–320 ml)"
+    ],
+    "origin": "MadeInHouse",
+    "volumeMl": 310
+  },
+  {
+    "id": "cof-010",
+    "sku": "COF-DECAF-M",
+    "displayName": "Decaf Latte",
+    "category": {
+      "id": "cof",
+      "name": "Coffee",
+      "vatPercent": 11,
+      "icon": "coffee",
+      "displayColor": "#6F4E37"
+    },
+    "vat": {
+      "dineInPercent": 11,
+      "takeawayPercent": 21
+    },
+    "price": {
+      "amount": 14.5,
+      "currency": "RON"
+    },
+    "size": "Medium",
+    "allergens": [
+      "Milk"
+    ],
+    "isAvailable": true,
+    "isHot": true,
+    "isDecaf": true,
+    "ingredients": [
+      "Decaf Espresso (36–40 ml double shot)",
+      "Steamed Milk (200–220 ml)"
+    ],
+    "origin": "MadeInHouse",
+    "volumeMl": 250
+  },
+  {
+    "id": "cof-011",
+    "sku": "COF-VIEN-M",
+    "displayName": "Viennese Cappuccino",
+    "category": {
+      "id": "cof",
+      "name": "Coffee",
+      "vatPercent": 11,
+      "icon": "coffee",
+      "displayColor": "#6F4E37"
+    },
+    "vat": {
+      "dineInPercent": 11,
+      "takeawayPercent": 21
+    },
+    "price": {
+      "amount": 17.5,
+      "currency": "RON"
+    },
+    "size": "Medium",
+    "allergens": [
+      "Milk"
+    ],
+    "isAvailable": true,
+    "isHot": true,
+    "ingredients": [
+      "Espresso (36–40 ml double shot)",
+      "Steamed Milk (140–160 ml)",
+      "Whipped Cream (30–40 g)"
+    ],
+    "origin": "MadeInHouse",
+    "volumeMl": 190
   },
   {
     "id": "tea-001",
@@ -211,11 +371,12 @@
     "isAvailable": true,
     "isHot": true,
     "ingredients": [
-      "Peppermint Leaves",
-      "Spearmint",
-      "Hot Water"
+      "Peppermint Leaves (2–3 g)",
+      "Spearmint (2–3 g)",
+      "Hot Water (300 ml, ~95°C)"
     ],
-    "origin": "MadeInHouse"
+    "origin": "MadeInHouse",
+    "volumeMl": 300
   },
   {
     "id": "tea-002",
@@ -243,11 +404,12 @@
     "isAvailable": true,
     "isHot": true,
     "ingredients": [
-      "Black Tea Leaves",
-      "Hot Water",
-      "Splash of Milk"
+      "Black Tea Leaves (4–5 g)",
+      "Hot Water (350 ml, ~95–100°C)",
+      "Splash of Milk (15–20 ml)"
     ],
-    "origin": "MadeInHouse"
+    "origin": "MadeInHouse",
+    "volumeMl": 370
   },
   {
     "id": "tea-003",
@@ -273,10 +435,11 @@
     "isAvailable": true,
     "isHot": true,
     "ingredients": [
-      "Japanese Sencha Green Tea",
-      "Hot Water"
+      "Japanese Sencha Green Tea (3–4 g)",
+      "Hot Water (300 ml, ~75–80°C)"
     ],
-    "origin": "MadeInHouse"
+    "origin": "MadeInHouse",
+    "volumeMl": 300
   },
   {
     "id": "tea-004",
@@ -302,11 +465,12 @@
     "isAvailable": true,
     "isHot": true,
     "ingredients": [
-      "Dried Chamomile Blossoms",
-      "Honey",
-      "Hot Water"
+      "Dried Chamomile Blossoms (2–3 g)",
+      "Honey (10–15 g)",
+      "Hot Water (250 ml, ~90–95°C)"
     ],
-    "origin": "MadeInHouse"
+    "origin": "MadeInHouse",
+    "volumeMl": 250
   },
   {
     "id": "tea-005",
@@ -332,12 +496,13 @@
     "isAvailable": true,
     "isHot": false,
     "ingredients": [
-      "Black Tea",
-      "Mixed Berries",
-      "Mint",
-      "Ice"
+      "Black Tea (4–5 g brewed and cooled)",
+      "Mixed Berries (60–80 g)",
+      "Mint (4–5 leaves)",
+      "Ice (100–120 g)"
     ],
-    "origin": "MadeInHouse"
+    "origin": "MadeInHouse",
+    "volumeMl": 350
   },
   {
     "id": "pas-001",
@@ -372,6 +537,7 @@
       "Sugar",
       "Sea Salt"
     ],
+    "portionGrams": 68,
     "origin": "SupplierBought"
   },
   {
@@ -406,6 +572,7 @@
       "Crushed Pistachios",
       "Milk"
     ],
+    "portionGrams": 95,
     "origin": "SupplierBought"
   },
   {
@@ -440,6 +607,7 @@
       "Flaked Almonds",
       "Milk"
     ],
+    "portionGrams": 100,
     "origin": "SupplierBought"
   },
   {
@@ -475,6 +643,7 @@
       "Butter",
       "Milk"
     ],
+    "portionGrams": 110,
     "origin": "SupplierBought"
   },
   {
@@ -510,6 +679,7 @@
       "Eggs",
       "Sugar"
     ],
+    "portionGrams": 92,
     "origin": "SupplierBought"
   },
   {
@@ -544,6 +714,7 @@
       "Butter",
       "Cream Cheese Frosting"
     ],
+    "portionGrams": 120,
     "origin": "SupplierBought"
   },
   {
@@ -573,14 +744,15 @@
     "isAvailable": true,
     "isFeatured": true,
     "ingredients": [
-      "Sourdough Bread",
-      "Grilled Chicken Breast",
-      "Basil Pesto",
-      "Mozzarella",
-      "Pine Nuts",
-      "Arugula"
+      "Sourdough Bread (2 slices, ~80–100 g)",
+      "Grilled Chicken Breast (100–120 g)",
+      "Basil Pesto (25–30 g)",
+      "Mozzarella (40–50 g)",
+      "Pine Nuts (10 g)",
+      "Arugula (15–20 g)"
     ],
-    "origin": "MadeInHouse"
+    "origin": "MadeInHouse",
+    "portionGrams": 300
   },
   {
     "id": "san-002",
@@ -607,12 +779,13 @@
     ],
     "isAvailable": true,
     "ingredients": [
-      "Baguette Bread",
-      "Smoked Ham",
-      "Emmental Cheese",
-      "Dijon Butter"
+      "Baguette Bread (1 portion, ~110–130 g)",
+      "Smoked Ham (60–80 g)",
+      "Emmental Cheese (40–50 g)",
+      "Dijon Butter (15–20 g)"
     ],
-    "origin": "MadeInHouse"
+    "origin": "MadeInHouse",
+    "portionGrams": 250
   },
   {
     "id": "san-003",
@@ -639,13 +812,14 @@
     ],
     "isAvailable": true,
     "ingredients": [
-      "Whole Wheat Tortilla Wrap",
-      "Chickpea Hummus",
-      "Roasted Red Peppers",
-      "Cucumber",
-      "Tahini Sesame Dressing"
+      "Whole Wheat Tortilla Wrap (1 wrap, ~65–75 g)",
+      "Chickpea Hummus (70–80 g)",
+      "Roasted Red Peppers (40–50 g)",
+      "Cucumber (40–50 g)",
+      "Tahini Sesame Dressing (15–20 ml)"
     ],
-    "origin": "MadeInHouse"
+    "origin": "MadeInHouse",
+    "portionGrams": 250
   },
   {
     "id": "san-004",
@@ -672,13 +846,14 @@
     ],
     "isAvailable": true,
     "ingredients": [
-      "Ciabatta Bread",
-      "Fresh Mozzarella",
-      "Ripe Tomatoes",
-      "Basil Leaves",
-      "Balsamic Glaze"
+      "Ciabatta Bread (1 roll, ~100–120 g)",
+      "Fresh Mozzarella (70–80 g)",
+      "Ripe Tomatoes (70–80 g)",
+      "Basil Leaves (6–8 leaves)",
+      "Balsamic Glaze (10–15 ml)"
     ],
-    "origin": "MadeInHouse"
+    "origin": "MadeInHouse",
+    "portionGrams": 270
   },
   {
     "id": "san-005",
@@ -706,14 +881,15 @@
     ],
     "isAvailable": true,
     "ingredients": [
-      "Toasted White Bread",
-      "Tuna Flakes",
-      "Cheddar Cheese",
-      "Mayonnaise",
-      "Celery",
-      "Pickles"
+      "Toasted White Bread (2 slices, ~70–80 g)",
+      "Tuna Flakes (80–90 g drained)",
+      "Cheddar Cheese (30–40 g)",
+      "Mayonnaise (20–25 g)",
+      "Celery (15–20 g)",
+      "Pickles (15–20 g)"
     ],
-    "origin": "MadeInHouse"
+    "origin": "MadeInHouse",
+    "portionGrams": 250
   },
   {
     "id": "cold-001",
@@ -739,9 +915,10 @@
     "isAvailable": true,
     "isHot": false,
     "ingredients": [
-      "Freshly Squeezed Oranges"
+      "Freshly Squeezed Oranges (250–300 ml / ~3–4 medium oranges)"
     ],
-    "origin": "MadeInHouse"
+    "origin": "MadeInHouse",
+    "volumeMl": 275
   },
   {
     "id": "cold-002",
@@ -767,9 +944,10 @@
     "isAvailable": true,
     "isHot": false,
     "ingredients": [
-      "Carbonated Natural Mineral Water"
+      "Carbonated Natural Mineral Water (400–500 ml)"
     ],
-    "origin": "MadeInHouse"
+    "origin": "MadeInHouse",
+    "volumeMl": 450
   },
   {
     "id": "cold-003",
@@ -795,11 +973,12 @@
     "isAvailable": true,
     "isHot": false,
     "ingredients": [
-      "Steeped Coarse Coffee Grounds",
-      "Cold Filtered Water",
-      "Ice"
+      "Steeped Coarse Coffee Grounds (50–60 g)",
+      "Cold Filtered Water (300–350 ml)",
+      "Ice (100–120 g)"
     ],
-    "origin": "MadeInHouse"
+    "origin": "MadeInHouse",
+    "volumeMl": 330
   },
   {
     "id": "cold-004",
@@ -827,12 +1006,13 @@
     "isAvailable": true,
     "isHot": false,
     "ingredients": [
-      "Dutch Cocoa",
-      "Cold Milk",
-      "Chocolate Drizzle",
-      "Ice"
+      "Dutch Cocoa (15–20 g)",
+      "Cold Milk (220–250 ml)",
+      "Chocolate Drizzle (10–15 g)",
+      "Ice (80–100 g)"
     ],
-    "origin": "MadeInHouse"
+    "origin": "MadeInHouse",
+    "volumeMl": 240
   },
   {
     "id": "cold-005",
@@ -861,12 +1041,13 @@
     "isHot": false,
     "isFeatured": true,
     "ingredients": [
-      "Ceremonial Matcha",
-      "Milk",
-      "Vanilla Syrup",
-      "Ice"
+      "Ceremonial Matcha (2–3 g whisked with 30 ml warm water)",
+      "Milk (220–250 ml)",
+      "Vanilla Syrup (15–20 ml)",
+      "Ice (100–120 g)"
     ],
-    "origin": "MadeInHouse"
+    "origin": "MadeInHouse",
+    "volumeMl": 280
   },
   {
     "id": "cold-006",
@@ -892,13 +1073,14 @@
     "isAvailable": true,
     "isHot": false,
     "ingredients": [
-      "Fresh Lemon Juice",
-      "Cane Sugar",
-      "Purified Water",
-      "Mint Sprig",
-      "Ice"
+      "Fresh Lemon Juice (50–60 ml)",
+      "Cane Sugar (25–35 g)",
+      "Purified Water (220–250 ml)",
+      "Mint Sprig (1 sprig)",
+      "Ice (80–100 g)"
     ],
-    "origin": "MadeInHouse"
+    "origin": "MadeInHouse",
+    "volumeMl": 290
   },
   {
     "id": "cold-007",
@@ -924,9 +1106,44 @@
     "isAvailable": false,
     "isHot": false,
     "ingredients": [
-      "Cold Pressed Crisp Apples"
+      "Cold Pressed Crisp Apples (250–300 ml)"
     ],
-    "origin": "MadeInHouse"
+    "origin": "MadeInHouse",
+    "volumeMl": 275
+  },
+  {
+    "id": "cold-008",
+    "sku": "COLD-DECAF-M",
+    "displayName": "Iced Decaf Latte",
+    "category": {
+      "id": "cold",
+      "name": "Cold Drinks",
+      "vatPercent": 11,
+      "icon": "snowflake",
+      "displayColor": "#74B9FF"
+    },
+    "vat": {
+      "dineInPercent": 11,
+      "takeawayPercent": 21
+    },
+    "price": {
+      "amount": 15.5,
+      "currency": "RON"
+    },
+    "size": "Medium",
+    "allergens": [
+      "Milk"
+    ],
+    "isAvailable": true,
+    "isHot": false,
+    "isDecaf": true,
+    "ingredients": [
+      "Decaf Espresso (36–40 ml double shot)",
+      "Cold Milk (200–220 ml)",
+      "Ice (80–100 g)"
+    ],
+    "origin": "MadeInHouse",
+    "volumeMl": 250
   },
   {
     "id": "combo-001",
@@ -983,6 +1200,7 @@
         ],
         "isAvailable": true,
         "isFeatured": true,
+        "portionGrams": 68,
         "origin": "SupplierBought"
       },
       {
@@ -1012,12 +1230,13 @@
         "isAvailable": true,
         "isHot": true,
         "isFeatured": true,
-        "origin": "MadeInHouse"
+        "origin": "MadeInHouse",
+        "volumeMl": 325
       }
     ],
     "ingredients": [
-      "Butter Croissant",
-      "Latte"
+      "Butter Croissant (1 unit, ~68 g)",
+      "Large Latte (36–40 ml double espresso, 260–280 ml steamed milk, 15–20 ml milk foam)"
     ],
     "origin": "MadeInHouse"
   },
@@ -1074,7 +1293,8 @@
           "Milk"
         ],
         "isAvailable": true,
-        "origin": "MadeInHouse"
+        "origin": "MadeInHouse",
+        "portionGrams": 250
       },
       {
         "id": "cold-002",
@@ -1100,12 +1320,13 @@
         "allergens": [],
         "isAvailable": true,
         "isHot": false,
-        "origin": "MadeInHouse"
+        "origin": "MadeInHouse",
+        "volumeMl": 450
       }
     ],
     "ingredients": [
-      "Ham and Cheese Sandwich",
-      "Cappuccino"
+      "Ham and Cheese Sandwich (1 baguette ~110–130 g, 60–80 g smoked ham, 40–50 g Emmental, 15–20 g Dijon butter)",
+      "Large Sparkling Water (400–500 ml)"
     ],
     "origin": "MadeInHouse"
   },
@@ -1160,7 +1381,8 @@
         "allergens": [],
         "isAvailable": true,
         "isHot": true,
-        "origin": "MadeInHouse"
+        "origin": "MadeInHouse",
+        "volumeMl": 300
       },
       {
         "id": "pas-003",
@@ -1188,12 +1410,13 @@
           "Milk"
         ],
         "isAvailable": true,
+        "portionGrams": 100,
         "origin": "SupplierBought"
       }
     ],
     "ingredients": [
-      "English Breakfast Tea",
-      "Almond Croissant"
+      "Medium Mint Tea (2–3 g peppermint, 2–3 g spearmint, 300 ml hot water)",
+      "Almond Croissant (1 unit, ~100 g)"
     ],
     "origin": "MadeInHouse"
   },
@@ -1220,11 +1443,11 @@
     "allergens": [],
     "isAvailable": true,
     "isHot": false,
-    "isFeatured": true,
     "ingredients": [
-      "Valencia Oranges"
+      "Valencia Oranges (250–300 ml juice / ~3–4 oranges)"
     ],
-    "origin": "MadeInHouse"
+    "origin": "MadeInHouse",
+    "volumeMl": 275
   },
   {
     "id": "juice-002",
@@ -1250,13 +1473,14 @@
     "isAvailable": true,
     "isHot": false,
     "ingredients": [
-      "Spinach",
-      "Green Apple",
-      "Cucumber",
-      "Celery",
-      "Lime"
+      "Spinach (30–40 g)",
+      "Green Apple (100–120 g)",
+      "Cucumber (80–100 g)",
+      "Celery (40–50 g)",
+      "Lime (10–15 ml juice)"
     ],
-    "origin": "MadeInHouse"
+    "origin": "MadeInHouse",
+    "volumeMl": 250
   },
   {
     "id": "juice-003",
@@ -1282,12 +1506,13 @@
     "isAvailable": true,
     "isHot": false,
     "ingredients": [
-      "Carrots",
-      "Fresh Ginger",
-      "Orange",
-      "Turmeric"
+      "Carrots (180–200 g)",
+      "Fresh Ginger (8–12 g)",
+      "Orange (80–100 ml juice)",
+      "Turmeric (2–3 g)"
     ],
-    "origin": "MadeInHouse"
+    "origin": "MadeInHouse",
+    "volumeMl": 280
   },
   {
     "id": "juice-004",
@@ -1314,12 +1539,13 @@
     "isHot": false,
     "isFeatured": true,
     "ingredients": [
-      "Strawberries",
-      "Blueberries",
-      "Raspberries",
-      "Apple Juice Base"
+      "Strawberries (60 g)",
+      "Blueberries (40 g)",
+      "Raspberries (40 g)",
+      "Apple Juice Base (150–180 ml)"
     ],
-    "origin": "MadeInHouse"
+    "origin": "MadeInHouse",
+    "volumeMl": 280
   },
   {
     "id": "cake-001",
@@ -1354,6 +1580,7 @@
       "Eggs",
       "Vanilla Extract"
     ],
+    "portionGrams": 130,
     "origin": "SupplierBought"
   },
   {
@@ -1388,6 +1615,7 @@
       "Butter",
       "Heavy Cream"
     ],
+    "portionGrams": 120,
     "origin": "SupplierBought"
   },
   {
@@ -1423,6 +1651,7 @@
       "Flour",
       "Walnuts"
     ],
+    "portionGrams": 100,
     "origin": "SupplierBought"
   },
   {
@@ -1457,6 +1686,7 @@
       "Egg Whites",
       "Sugar Meringue"
     ],
+    "portionGrams": 110,
     "origin": "SupplierBought"
   },
   {
@@ -1490,6 +1720,7 @@
       "Pumpkin Seeds",
       "Cranberries"
     ],
+    "portionGrams": 45,
     "origin": "SupplierBought"
   },
   {
@@ -1522,6 +1753,7 @@
       "Cinnamon",
       "Butter"
     ],
+    "portionGrams": 50,
     "origin": "SupplierBought"
   },
   {
@@ -1555,6 +1787,7 @@
       "Soy Lecithin",
       "Touch of Milk Powder"
     ],
+    "portionGrams": 20,
     "origin": "SupplierBought"
   },
   {
@@ -1584,6 +1817,7 @@
       "Grapes",
       "Pineapple Chunks"
     ],
+    "portionGrams": 165,
     "origin": "SupplierBought"
   },
   {
@@ -1612,15 +1846,16 @@
     ],
     "isAvailable": true,
     "ingredients": [
-      "Sourdough Toast Bread",
-      "Mashed Avocado",
-      "Poached Eggs",
-      "Feta Cheese",
-      "Chili Flakes"
+      "Sourdough Toast Bread (2 slices, ~80–100 g)",
+      "Mashed Avocado (80–100 g)",
+      "Poached Eggs (2 eggs)",
+      "Feta Cheese (25–30 g)",
+      "Chili Flakes (pinch)"
     ],
     "origin": "MadeInHouse",
     "availableFrom": "07:00",
-    "availableUntil": "11:00"
+    "availableUntil": "11:00",
+    "portionGrams": 310
   },
   {
     "id": "breakfast-002",
@@ -1649,15 +1884,16 @@
     "isAvailable": true,
     "isFeatured": true,
     "ingredients": [
-      "Greek Yogurt",
-      "Honey Granola",
-      "Mixed Berries",
-      "Chia Seeds",
-      "Toasted Walnuts"
+      "Greek Yogurt (180–200 g)",
+      "Honey Granola (40–50 g)",
+      "Mixed Berries (50–60 g)",
+      "Chia Seeds (5–8 g)",
+      "Toasted Walnuts (10–15 g)"
     ],
     "origin": "MadeInHouse",
     "availableFrom": "07:00",
-    "availableUntil": "11:00"
+    "availableUntil": "11:00",
+    "portionGrams": 310
   },
   {
     "id": "breakfast-003",
@@ -1685,15 +1921,16 @@
     ],
     "isAvailable": true,
     "ingredients": [
-      "Fluffy Buttermilk Pancakes",
-      "Maple Syrup",
-      "Butter",
-      "Fresh Berries",
-      "Eggs"
+      "Fluffy Buttermilk Pancakes (3 pancakes, ~150–180 g total)",
+      "Maple Syrup (30–40 ml)",
+      "Butter (10–15 g)",
+      "Fresh Berries (50–60 g)",
+      "Eggs (in batter)"
     ],
     "origin": "MadeInHouse",
     "availableFrom": "07:00",
-    "availableUntil": "11:00"
+    "availableUntil": "11:00",
+    "portionGrams": 270
   },
   {
     "id": "breakfast-004",
@@ -1721,14 +1958,15 @@
     ],
     "isAvailable": true,
     "ingredients": [
-      "Toasted Sesame Bagel Bread",
-      "Scrambled Eggs",
-      "Cheddar Cheese",
-      "Butter"
+      "Toasted Sesame Bagel Bread (1 bagel, ~90–110 g)",
+      "Scrambled Eggs (2 eggs, ~90–100 g)",
+      "Cheddar Cheese (30–40 g)",
+      "Butter (10 g)"
     ],
     "origin": "MadeInHouse",
     "availableFrom": "07:00",
-    "availableUntil": "11:00"
+    "availableUntil": "11:00",
+    "portionGrams": 240
   },
   {
     "id": "vegan-001",
@@ -1753,13 +1991,14 @@
     "isAvailable": true,
     "isFeatured": true,
     "ingredients": [
-      "Quinoa",
-      "Roasted Sweet Potato",
-      "Chickpeas",
-      "Kale",
-      "Tahini Lemon Dressing"
+      "Quinoa (80–100 g cooked)",
+      "Roasted Sweet Potato (100–120 g)",
+      "Chickpeas (60–70 g)",
+      "Kale (25–30 g)",
+      "Tahini Lemon Dressing (25–30 ml)"
     ],
-    "origin": "MadeInHouse"
+    "origin": "MadeInHouse",
+    "portionGrams": 320
   },
   {
     "id": "vegan-002",
@@ -1787,14 +2026,15 @@
     "isAvailable": true,
     "isFeatured": true,
     "ingredients": [
-      "Brioche Bun Bread",
-      "Plant-Based Patty",
-      "Lettuce",
-      "Tomato",
-      "Vegan Aioli",
-      "Pickles"
+      "Brioche Bun Bread (1 bun, ~70–80 g)",
+      "Plant-Based Patty (1 patty, ~110–130 g)",
+      "Lettuce (15–20 g)",
+      "Tomato (30–40 g)",
+      "Vegan Aioli (20–25 g)",
+      "Pickles (15–20 g)"
     ],
-    "origin": "MadeInHouse"
+    "origin": "MadeInHouse",
+    "portionGrams": 290
   },
   {
     "id": "vegan-003",
@@ -1820,13 +2060,14 @@
     ],
     "isAvailable": true,
     "ingredients": [
-      "Tri-color Quinoa",
-      "Hass Avocado",
-      "Cherry Tomatoes",
-      "Cucumber",
-      "Toasted Sesame Seeds"
+      "Tri-color Quinoa (90–110 g cooked)",
+      "Hass Avocado (70–80 g)",
+      "Cherry Tomatoes (50–60 g)",
+      "Cucumber (40–50 g)",
+      "Toasted Sesame Seeds (5–8 g)"
     ],
-    "origin": "MadeInHouse"
+    "origin": "MadeInHouse",
+    "portionGrams": 280
   },
   {
     "id": "vegan-004",
@@ -1852,12 +2093,13 @@
     "isAvailable": true,
     "isHot": false,
     "ingredients": [
-      "Mixed Berries",
-      "Banana",
-      "Almond Milk Base",
-      "Chia Seeds"
+      "Mixed Berries (100–120 g)",
+      "Banana (1 medium, ~100–110 g)",
+      "Almond Milk Base (180–200 ml)",
+      "Chia Seeds (5–8 g)"
     ],
-    "origin": "MadeInHouse"
+    "origin": "MadeInHouse",
+    "volumeMl": 280
   },
   {
     "id": "season-001",
@@ -1886,13 +2128,14 @@
     "isHot": true,
     "isFeatured": true,
     "ingredients": [
-      "Espresso",
-      "Pumpkin Spice Sauce",
-      "Steamed Milk",
-      "Whipped Cream",
-      "Pumpkin Pie Spice"
+      "Espresso (36–40 ml double shot)",
+      "Pumpkin Spice Sauce (25–30 ml)",
+      "Steamed Milk (230–250 ml)",
+      "Whipped Cream (25–30 g)",
+      "Pumpkin Pie Spice (pinch)"
     ],
-    "origin": "MadeInHouse"
+    "origin": "MadeInHouse",
+    "volumeMl": 310
   },
   {
     "id": "season-002",
@@ -1927,6 +2170,7 @@
       "Butter",
       "Royal Icing"
     ],
+    "portionGrams": 68,
     "origin": "SupplierBought"
   },
   {
@@ -1953,13 +2197,14 @@
     "isAvailable": true,
     "isHot": false,
     "ingredients": [
-      "Spiced Apple Cider",
-      "Orange Slices",
-      "Cinnamon Stick",
-      "Cloves",
-      "Star Anise"
+      "Spiced Apple Cider (220–250 ml)",
+      "Orange Slices (2–3 slices)",
+      "Cinnamon Stick (1 stick)",
+      "Cloves (2–3 cloves)",
+      "Star Anise (1 pod)"
     ],
-    "origin": "MadeInHouse"
+    "origin": "MadeInHouse",
+    "volumeMl": 235
   },
   {
     "id": "season-004",
@@ -1988,12 +2233,47 @@
     "isHot": true,
     "isFeatured": true,
     "ingredients": [
-      "Steamed Milk",
-      "Rich Cocoa",
-      "Caramel Syrup",
-      "Sea Salt",
-      "Whipped Cream"
+      "Steamed Milk (220–250 ml)",
+      "Rich Cocoa (15–20 g)",
+      "Caramel Syrup (20–25 ml)",
+      "Sea Salt (pinch)",
+      "Whipped Cream (25–30 g)"
     ],
-    "origin": "MadeInHouse"
+    "origin": "MadeInHouse",
+    "volumeMl": 260
+  },
+  {
+    "id": "season-005",
+    "sku": "SEASON-HOTCHOC",
+    "displayName": "Hot Chocolate",
+    "category": {
+      "id": "season",
+      "name": "Seasonal Specials",
+      "vatPercent": 11,
+      "icon": "star",
+      "displayColor": "#F4A261"
+    },
+    "vat": {
+      "dineInPercent": 11,
+      "takeawayPercent": 21
+    },
+    "price": {
+      "amount": 15.5,
+      "currency": "RON"
+    },
+    "size": "Medium",
+    "allergens": [
+      "Milk"
+    ],
+    "isAvailable": true,
+    "isHot": true,
+    "isFeatured": true,
+    "ingredients": [
+      "Dark Chocolate (30–40 g)",
+      "Steamed Milk (220–250 ml)",
+      "Rich Cocoa (10–15 g)"
+    ],
+    "origin": "MadeInHouse",
+    "volumeMl": 250
   }
 ]

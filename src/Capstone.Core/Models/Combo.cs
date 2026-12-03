@@ -72,6 +72,9 @@ public sealed class Combo : MenuItem
     public override int EstimatedPreparationMinutes =>
         Parts.Sum(part => part.EstimatedPreparationMinutes);
 
+    public override string PortionDisplay =>
+        string.Join(" + ", Parts.Select(part => part.PortionDisplay));
+
     public override bool IsAvailableAt(TimeOnly time) =>
         base.IsAvailableAt(time) && Parts.All(part => part.IsAvailableAt(time));
 

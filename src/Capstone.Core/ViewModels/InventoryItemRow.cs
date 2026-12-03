@@ -7,6 +7,7 @@ namespace Capstone.Core.ViewModels;
 public sealed class InventoryItemRow(MenuItem item, int startingQuantity) : INotifyPropertyChanged
 {
     private string _startingQuantityInput = startingQuantity.ToString();
+    private int _savedStartingQuantity = startingQuantity;
     private int _remainingQuantity = startingQuantity;
     private string _stockStatus = "20 in stock";
 
@@ -28,6 +29,8 @@ public sealed class InventoryItemRow(MenuItem item, int startingQuantity) : INot
                 return;
             _startingQuantityInput = value;
             OnPropertyChanged();
+            OnPropertyChanged(nameof(HasStartingQuantityChanged));
+            OnPropertyChanged(nameof(HasValidStartingQuantity));
         }
     }
 
@@ -43,6 +46,10 @@ public sealed class InventoryItemRow(MenuItem item, int startingQuantity) : INot
         }
     }
 
+    public bool IsOutOfStock => RemainingQuantity <= 0;
+
+    public bool IsLowStock => RemainingQuantity is > 0 and <= 5;
+
     public string StockStatus
     {
         get => _stockStatus;
@@ -55,6 +62,11 @@ public sealed class InventoryItemRow(MenuItem item, int startingQuantity) : INot
         }
     }
 
+    public bool HasStartingQuantityChanged =>
+        int.TryParse(StartingQuantityInput, out var quantity)
+        && quantity >= 0
+        && quantity != _savedStartingQuantity;
+
     public bool HasValidStartingQuantity =>
         int.TryParse(StartingQuantityInput, out var quantity) && quantity >= 0;
 
@@ -66,6 +78,7 @@ public sealed class InventoryItemRow(MenuItem item, int startingQuantity) : INot
     public void UpdateStock(int remainingQuantity, int startingQuantity)
     {
         RemainingQuantity = remainingQuantity;
+        _savedStartingQuantity = startingQuantity;
         StartingQuantityInput = startingQuantity.ToString();
         StockStatus = remainingQuantity switch
         {
@@ -74,6 +87,9 @@ public sealed class InventoryItemRow(MenuItem item, int startingQuantity) : INot
             <= 5 => $"Low stock — only {remainingQuantity} left",
             _ => $"{remainingQuantity} in stock"
         };
+        OnPropertyChanged(nameof(IsOutOfStock));
+        OnPropertyChanged(nameof(IsLowStock));
+        OnPropertyChanged(nameof(HasStartingQuantityChanged));
     }
 
     private void OnPropertyChanged([CallerMemberName] string? propertyName = null) =>

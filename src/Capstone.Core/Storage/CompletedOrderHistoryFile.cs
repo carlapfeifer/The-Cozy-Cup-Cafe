@@ -30,6 +30,7 @@ public static class CompletedOrderHistoryFile
         public string? Syrup { get; set; }
         public string? Sugar { get; set; }
         public string? Bread { get; set; }
+        public decimal? DiscountPercent { get; set; }
     }
 
     private static readonly JsonSerializerOptions Options = new()
@@ -67,7 +68,8 @@ public static class CompletedOrderHistoryFile
                         Milk = line.Milk.ToString(),
                         Syrup = line.Syrup.ToString(),
                         Sugar = line.Sugar.ToString(),
-                        Bread = line.Bread.ToString()
+                        Bread = line.Bread.ToString(),
+                        DiscountPercent = line.DiscountPercent > 0m ? line.DiscountPercent : null
                     }).ToList()
                 })
                 .ToList()
@@ -189,6 +191,8 @@ public static class CompletedOrderHistoryFile
                             syrup,
                             sugar,
                             bread);
+                        if (savedLine.DiscountPercent is > 0m and <= 100m)
+                            order.ApplyLineDiscount(order.Lines[^1], savedLine.DiscountPercent.Value);
                     }
 
                     if (savedOrder.DiscountPercent is not null)

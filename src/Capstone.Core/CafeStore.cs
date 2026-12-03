@@ -20,6 +20,11 @@ public sealed record OrderCompletedChange(
 
 public sealed record MenuChangedChange(string Change, IItem Item);
 
+public sealed record IngredientStockChangedChange(
+    string IngredientName,
+    bool IsOutOfStock,
+    IReadOnlyList<MenuItem> AffectedItems);
+
 public class CafeStore : IItemStore, IEnumerable<IItem>
 {
     private readonly List<IItem> _items = new();
@@ -28,6 +33,9 @@ public class CafeStore : IItemStore, IEnumerable<IItem>
     
     private readonly Dictionary<string, List<IItem>> _byCategory =
         new(StringComparer.OrdinalIgnoreCase);
+
+    private readonly HashSet<string> _outOfStockIngredients = new(StringComparer.OrdinalIgnoreCase);
+    private readonly HashSet<string> _itemsDisabledByIngredient = new(StringComparer.Ordinal);
 
     public int Count => _items.Count;
 
@@ -42,6 +50,127 @@ public class CafeStore : IItemStore, IEnumerable<IItem>
     public event EventHandler<ItemSoldOutChange>? ItemSoldOut;
     public event EventHandler<OrderCompletedChange>? OrderCompleted;
     public event EventHandler<MenuChangedChange>? MenuChanged;
+    public event EventHandler<IngredientStockChangedChange>? IngredientStockChanged;
+
+    public IReadOnlyCollection<string> OutOfStockIngredients => _outOfStockIngredients;
+
+    public bool IsIngredientOutOfStock(string ingredientName) =>
+        !string.IsNullOrWhiteSpace(ingredientName) && _outOfStockIngredients.Contains(ingredientName.Trim());
+
+    public IReadOnlyList<string> GetMissingIngredientsForItem(MenuItem item)
+    {
+        if (item.Origin != ItemOrigin.MadeInHouse)
+            return Array.Empty<string>();
+
+        var missing = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var ing in item.Ingredients)
+        {
+            foreach (var outIng in _outOfStockIngredients)
+            {
+                if (IngredientMatchesOutOfStock(ing, outIng))
+                    missing.Add(outIng);
+            }
+        }
+
+        if (item is Combo combo)
+        {
+            foreach (var part in combo.Parts)
+            {
+                foreach (var m in GetMissingIngredientsForItem(part))
+                    missing.Add(m);
+            }
+        }
+
+        return missing.OrderBy(m => m, StringComparer.OrdinalIgnoreCase).ToArray();
+    }
+
+    public bool IsItemAffectedByOutOfStockIngredient(MenuItem item) =>
+        GetMissingIngredientsForItem(item).Count > 0;
+
+    private static bool IngredientMatchesOutOfStock(string itemIngredient, string outOfStockIngredient)
+    {
+        if (string.Equals(itemIngredient, outOfStockIngredient, StringComparison.OrdinalIgnoreCase))
+            return true;
+
+        // If coffee beans run out, all non-decaf espresso/coffee bases are also unavailable.
+        if (outOfStockIngredient.Contains("coffee beans", StringComparison.OrdinalIgnoreCase)
+            && !itemIngredient.Contains("decaf", StringComparison.OrdinalIgnoreCase))
+        {
+            return IsNonDecafEspressoOrCoffeeBase(itemIngredient);
+        }
+
+        // If espresso runs out, espresso-based variants (ristretto, double espresso) are also affected.
+        if (string.Equals(outOfStockIngredient, "Espresso", StringComparison.OrdinalIgnoreCase)
+            && !itemIngredient.Contains("decaf", StringComparison.OrdinalIgnoreCase))
+        {
+            return itemIngredient.Contains("espresso", StringComparison.OrdinalIgnoreCase)
+                || itemIngredient.Contains("ristretto", StringComparison.OrdinalIgnoreCase);
+        }
+
+        return false;
+    }
+
+    private static bool IsNonDecafEspressoOrCoffeeBase(string ingredient) =>
+        !ingredient.Contains("decaf", StringComparison.OrdinalIgnoreCase)
+        && (ingredient.Contains("espresso", StringComparison.OrdinalIgnoreCase)
+            || ingredient.Contains("ristretto", StringComparison.OrdinalIgnoreCase)
+            || ingredient.Contains("arabica coffee", StringComparison.OrdinalIgnoreCase));
+
+    public IReadOnlyList<MenuItem> ReportIngredientStock(string ingredientName, bool isOutOfStock)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(ingredientName);
+        var normalized = ingredientName.Trim();
+
+        if (isOutOfStock)
+            _outOfStockIngredients.Add(normalized);
+        else
+            _outOfStockIngredients.Remove(normalized);
+
+        var affected = _items.OfType<MenuItem>()
+            .Where(item => item.Origin == ItemOrigin.MadeInHouse
+                           && (item.Ingredients.Any(i => IngredientMatchesOutOfStock(i, normalized))
+                               || (item is Combo combo && combo.Parts.Any(p => p.Origin == ItemOrigin.MadeInHouse && p.Ingredients.Any(i => IngredientMatchesOutOfStock(i, normalized))))))
+            .ToList();
+
+        foreach (var item in affected.Where(item => item is not Combo))
+        {
+            var missingForItem = GetMissingIngredientsForItem(item);
+            if (missingForItem.Count > 0)
+            {
+                if (item.IsAvailable)
+                    _itemsDisabledByIngredient.Add(item.Id);
+                SetAvailabilityInternal(item.Id, false, missingForItem);
+            }
+            else if (_itemsDisabledByIngredient.Remove(item.Id))
+            {
+                SetAvailabilityInternal(item.Id, true, Array.Empty<string>());
+            }
+        }
+
+        foreach (var combo in affected.OfType<Combo>())
+        {
+            var missingForCombo = GetMissingIngredientsForItem(combo);
+            if (missingForCombo.Count > 0)
+            {
+                if (combo.IsAvailable)
+                    _itemsDisabledByIngredient.Add(combo.Id);
+                SetAvailabilityInternal(combo.Id, false, missingForCombo);
+            }
+            else if (_itemsDisabledByIngredient.Remove(combo.Id))
+            {
+                var freshParts = combo.Parts
+                    .Select(p => _byId.TryGetValue(p.Id, out var fresh) && fresh is MenuItem mi ? mi : p)
+                    .ToList();
+                var refreshed = combo.WithParts(freshParts);
+                Update(refreshed);
+                if (freshParts.All(p => p.IsAvailable))
+                    SetAvailabilityInternal(combo.Id, true, Array.Empty<string>());
+            }
+        }
+
+        IngredientStockChanged?.Invoke(this, new IngredientStockChangedChange(normalized, isOutOfStock, affected));
+        return affected;
+    }
 
     //menu item position
     public IItem this[int index] => _items[index];
@@ -110,7 +239,10 @@ public class CafeStore : IItemStore, IEnumerable<IItem>
         return true;
     }
 
-    public bool SetAvailability(string id, bool isAvailable)
+    public bool SetAvailability(string id, bool isAvailable) =>
+        SetAvailabilityInternal(id, isAvailable, null);
+
+    private bool SetAvailabilityInternal(string id, bool isAvailable, IReadOnlyList<string>? missingIngredients)
     {
         if (id is null)
             return false;
@@ -121,7 +253,8 @@ public class CafeStore : IItemStore, IEnumerable<IItem>
         if (item is not MenuItem menuItem)
             throw new InvalidOperationException($"Item {id} does not support availability changes.");
 
-        if (menuItem.IsAvailable == isAvailable)
+        var nextMissing = missingIngredients ?? menuItem.MissingIngredients;
+        if (menuItem.IsAvailable == isAvailable && menuItem.MissingIngredients.SequenceEqual(nextMissing, StringComparer.OrdinalIgnoreCase))
             return true;
 
         var updatedItem = menuItem.WithAvailability(isAvailable);
@@ -129,6 +262,7 @@ public class CafeStore : IItemStore, IEnumerable<IItem>
             throw new InvalidOperationException(
                 $"Item {id} cannot be marked available while one or more combo parts are unavailable.");
 
+        updatedItem.MissingIngredients = isAvailable ? Array.Empty<string>() : nextMissing;
         Update(updatedItem);
         AvailabilityChanged?.Invoke(
             this,

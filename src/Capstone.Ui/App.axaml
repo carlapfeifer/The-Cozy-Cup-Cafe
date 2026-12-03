@@ -1,8 +1,16 @@
 <Application xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:conv="using:Capstone.Ui.Converters"
              x:Class="Capstone.Ui.App"
              RequestedThemeVariant="Light">
              <!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
+
+    <Application.Resources>
+        <conv:HexColorToBrushConverter x:Key="HexColorToBrush" />
+        <conv:CategoryIconToImageConverter x:Key="CategoryIconToImage" />
+        <conv:CategoryIconToEmojiConverter x:Key="CategoryIconToEmoji" />
+        <conv:ValuesEqualConverter x:Key="ValuesEqual" />
+    </Application.Resources>
 
     <Application.Styles>
         <Fluent2Theme />

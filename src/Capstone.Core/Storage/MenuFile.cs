@@ -50,6 +50,8 @@ public static class MenuFile
         public string? AvailableUntil { get; set; }
         public List<string>? Ingredients { get; set; }
         public string? Origin { get; set; }
+        public int? VolumeMl { get; set; }
+        public int? PortionGrams { get; set; }
         
         public decimal? CategoryVatPercent { get; set; }
         public string? CategoryIcon { get; set; }
@@ -202,10 +204,12 @@ public static async Task<IItemStore> LoadAsync(
                 row.Size = drink.Size.ToString();
                 row.IsHot = drink.IsHot;
                 row.IsDecaf = drink.IsDecaf;
+                row.VolumeMl = drink.VolumeMl;
                 row.Allergens = AllergenNames(drink.Allergens);
                 break;
             case Food food:
                 row.Kind = "food";
+                row.PortionGrams = food.WeightGrams;
                 row.Allergens = AllergenNames(food.Allergens);
                 break;
             case Combo combo:
@@ -277,7 +281,8 @@ public static async Task<IItemStore> LoadAsync(
                     availableFrom,
                     availableUntil,
                     row.Ingredients,
-                    origin
+                    origin,
+                    row.VolumeMl
                     );
 
             case "food":
@@ -294,7 +299,8 @@ public static async Task<IItemStore> LoadAsync(
                     availableFrom,
                     availableUntil,
                     row.Ingredients,
-                    origin);
+                    origin,
+                    row.PortionGrams);
 
             case "combo":
                 if (row.Parts is not { Count: > 0 })

@@ -5,21 +5,119 @@
         x:Class="Capstone.Ui.MainWindow"
         x:DataType="vm:CatalogueViewModel"
         Title="The Cozy Cup Café"
-        Width="1200"
-        Height="820"
-        MinWidth="850"
-        MinHeight="600"
+        Width="1240"
+        Height="840"
+        MinWidth="900"
+        MinHeight="620"
         Background="#FFF8F0"
-        Foreground="#4E342E">
+        Foreground="#4E342E"
+        FontSize="14">
 
     <Window.Styles>
         <Style Selector="TextBlock">
             <Setter Property="Foreground" Value="#4E342E" />
         </Style>
+
+        <!-- Secondary button (default) -->
         <Style Selector="Button">
             <Setter Property="Foreground" Value="#4E342E" />
-            <Setter Property="Background" Value="#E8C9A8" />
+            <Setter Property="Background" Value="#EFE0D0" />
+            <Setter Property="Padding" Value="12,8" />
+            <Setter Property="CornerRadius" Value="6" />
         </Style>
+        <Style Selector="Button:disabled /template/ ContentPresenter">
+            <Setter Property="Background" Value="#F3E7DA" />
+            <Setter Property="TextElement.Foreground" Value="#9A897E" />
+            <Setter Property="Opacity" Value="0.85" />
+        </Style>
+
+        <!-- Export buttons on Reports page -->
+        <Style Selector="Button.exportBtn">
+            <Setter Property="Background" Value="#FFFDF9" />
+            <Setter Property="BorderBrush" Value="#D8BFA9" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="11,7" />
+            <Setter Property="CornerRadius" Value="8" />
+        </Style>
+        <Style Selector="Button.exportBtn:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#F3E2D3" />
+            <Setter Property="BorderBrush" Value="#B98E68" />
+        </Style>
+
+        <!-- Primary button (dark brown, one per screen) -->
+        <Style Selector="Button.primary">
+            <Setter Property="Background" Value="#6F4E37" />
+            <Setter Property="Foreground" Value="#FFFFFF" />
+            <Setter Property="FontWeight" Value="Bold" />
+        </Style>
+        <Style Selector="Button.primary TextBlock">
+            <Setter Property="Foreground" Value="#FFFFFF" />
+        </Style>
+
+        <!-- Active nav / toggle button -->
+        <Style Selector="Button.activeNav">
+            <Setter Property="Background" Value="#6F4E37" />
+            <Setter Property="Foreground" Value="#FFFFFF" />
+            <Setter Property="FontWeight" Value="Bold" />
+        </Style>
+        <Style Selector="Button.activeNav TextBlock">
+            <Setter Property="Foreground" Value="#FFFFFF" />
+        </Style>
+
+        <!-- Tertiary text-only button -->
+        <Style Selector="Button.tertiary">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Foreground" Value="#6F4E37" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Padding" Value="8,6" />
+        </Style>
+        <Style Selector="Button.tertiary:disabled /template/ ContentPresenter">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="TextElement.Foreground" Value="#A5958B" />
+        </Style>
+
+        <!-- Customization chips -->
+        <Style Selector="ToggleButton.chip">
+            <Setter Property="Background" Value="#EFE0D0" />
+            <Setter Property="Foreground" Value="#4E342E" />
+            <Setter Property="Padding" Value="10,6" />
+            <Setter Property="CornerRadius" Value="14" />
+            <Setter Property="Margin" Value="0,0,6,6" />
+            <Setter Property="FontSize" Value="13" />
+        </Style>
+        <Style Selector="ToggleButton.chip:checked /template/ ContentPresenter">
+            <Setter Property="Background" Value="#6F4E37" />
+            <Setter Property="TextElement.Foreground" Value="#FFFFFF" />
+        </Style>
+        <Style Selector="ToggleButton.chip:checked TextBlock">
+            <Setter Property="Foreground" Value="#FFFFFF" />
+        </Style>
+
+        <!-- Category sidebar buttons -->
+        <Style Selector="ToggleButton.catNav">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="#4E342E" />
+            <Setter Property="Padding" Value="12,10" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        </Style>
+        <Style Selector="ToggleButton.catNav:checked /template/ ContentPresenter">
+            <Setter Property="Background" Value="#6F4E37" />
+            <Setter Property="TextElement.Foreground" Value="#FFFFFF" />
+        </Style>
+        <Style Selector="ToggleButton.catNav:checked TextBlock">
+            <Setter Property="Foreground" Value="#FFFFFF" />
+        </Style>
+
+        <!-- Inventory table zero item padding + stretch alignment so header and rows align -->
+        <Style Selector="ListBox.inventoryTable ListBoxItem">
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Margin" Value="0" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        </Style>
+
         <Style Selector="TextBox">
             <Setter Property="Foreground" Value="#3E2723" />
             <Setter Property="Background" Value="#FFFFFF" />
@@ -28,66 +126,143 @@
             <Setter Property="Foreground" Value="#3E2723" />
             <Setter Property="Background" Value="#FFFFFF" />
         </Style>
+        <Style Selector="Border.surface">
+            <Setter Property="Background" Value="#FFFCF8" />
+            <Setter Property="BorderBrush" Value="#D8BFA9" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="10" />
+        </Style>
         <Style Selector="Border.available">
-            <Setter Property="Background" Value="#F8EEE4" />
+            <Setter Property="Background" Value="#FFFCF8" />
+            <Setter Property="BorderBrush" Value="#D8BFA9" />
+            <Setter Property="BorderThickness" Value="1" />
+        </Style>
+        <Style Selector="Border.available TextBlock.availabilityText">
+            <Setter Property="Foreground" Value="#2E7D32" />
+            <Setter Property="FontWeight" Value="SemiBold" />
         </Style>
         <Style Selector="Border.soldOut">
             <Setter Property="Background" Value="#FFEBEE" />
             <Setter Property="BorderBrush" Value="#E57373" />
             <Setter Property="BorderThickness" Value="1" />
         </Style>
+        <Style Selector="Border.soldOut TextBlock.availabilityText">
+            <Setter Property="Foreground" Value="#B71C1C" />
+            <Setter Property="FontWeight" Value="Bold" />
+        </Style>
+        <Style Selector="TextBlock.lowStockText">
+            <Setter Property="Foreground" Value="#C65102" />
+            <Setter Property="FontWeight" Value="Bold" />
+        </Style>
+        <Style Selector="TextBlock.outOfStockText">
+            <Setter Property="Foreground" Value="#B71C1C" />
+            <Setter Property="FontWeight" Value="Bold" />
+        </Style>
+        <Style Selector="Border.alertWarning">
+            <Setter Property="Background" Value="#FDECEA" />
+            <Setter Property="BorderBrush" Value="#D32F2F" />
+            <Setter Property="BorderThickness" Value="1" />
+        </Style>
+        <Style Selector="Border.alertWarning TextBlock">
+            <Setter Property="Foreground" Value="#B71C1C" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style Selector="Border.alertInfo">
+            <Setter Property="Background" Value="#E8F5E9" />
+            <Setter Property="BorderBrush" Value="#388E3C" />
+            <Setter Property="BorderThickness" Value="1" />
+        </Style>
+        <Style Selector="Border.alertInfo TextBlock">
+            <Setter Property="Foreground" Value="#1B5E20" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
     </Window.Styles>
 
     <Grid RowDefinitions="Auto,*,Auto"
-          ColumnDefinitions="*,*"
-          Margin="20"
+          ColumnDefinitions="1.15*,0.85*"
+          Margin="16"
           ColumnSpacing="16"
           RowSpacing="12">
 
+        <!-- Header: Larger Logo, Centered Time, and Nav -->
         <Border Grid.Row="0"
                 Grid.ColumnSpan="2"
-                Padding="16"
+                Padding="16,12"
                 CornerRadius="10"
-                Background="#F3E2D3">
-            <StackPanel Spacing="10">
-                <StackPanel Orientation="Horizontal" Spacing="14">
-                    <Image Source="avares://Capstone.Ui/Assets/logo.jpg"
-                           Height="50"
-                           Width="50"
-                           VerticalAlignment="Center" />
-                    <TextBlock Text="The Cozy Cup Café"
-                               FontSize="24"
-                               FontWeight="Bold"
-                               VerticalAlignment="Center" />
-                    <TextBlock Text="Staff dashboard"
-                               VerticalAlignment="Center"
-                               Opacity="0.75" />
-                    <TextBlock Text="{Binding CurrentTimeDisplay}"
-                               VerticalAlignment="Center"
-                               FontWeight="SemiBold" />
-                    <Button Content="Main page" Command="{Binding ShowHomeCommand}" />
-                    <Button Content="New order" Command="{Binding ShowOrderCommand}" />
-                    <Button Content="Inventory" Command="{Binding ShowInventoryCommand}" />
-                </StackPanel>
-                <Grid IsVisible="{Binding IsOrderPage}"
-                      ColumnDefinitions="*,*"
-                      ColumnSpacing="16">
-                    <StackPanel Grid.Column="0" Spacing="4">
-                        <TextBlock Text="Recently used"
-                                   FontWeight="Bold" />
+                Background="#EFE0CE"
+                BorderBrush="#C89F7B"
+                BorderThickness="1">
+            <StackPanel Spacing="8">
+                <Grid ColumnDefinitions="*,Auto,*" ColumnSpacing="12">
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="14" VerticalAlignment="Center">
+                        <Border CornerRadius="34" Width="68" Height="68" ClipToBounds="True" BorderBrush="#C89F7B" BorderThickness="1">
+                            <Image Source="avares://Capstone.Ui/Assets/logo.jpg"
+                                   Width="68"
+                                   Height="68"
+                                   Stretch="UniformToFill"
+                                   VerticalAlignment="Center" />
+                        </Border>
+                        <TextBlock Text="The Cozy Cup Café"
+                                   FontSize="22"
+                                   FontWeight="Bold"
+                                   Foreground="#4E342E"
+                                   VerticalAlignment="Center" />
+                    </StackPanel>
+                    <Border Grid.Column="1"
+                            Padding="16,6"
+                            CornerRadius="20"
+                            Background="#FFF8F0"
+                            BorderBrush="#C89F7B"
+                            BorderThickness="1"
+                            VerticalAlignment="Center">
+                        <TextBlock Text="{Binding CurrentTimeDisplay}"
+                                   VerticalAlignment="Center"
+                                   FontSize="19"
+                                   FontWeight="Bold"
+                                   Foreground="#6F4E37" />
+                    </Border>
+                    <WrapPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                        <Button Content="Today"
+                                Command="{Binding ShowHomeCommand}"
+                                Classes.activeNav="{Binding IsHomePage}"
+                                Margin="4,2" />
+                        <Button Content="New order"
+                                Command="{Binding ShowOrderCommand}"
+                                Classes.activeNav="{Binding IsOrderPage}"
+                                Margin="4,2" />
+                        <Button Content="Inventory"
+                                Command="{Binding ShowInventoryCommand}"
+                                Classes.activeNav="{Binding IsInventoryPage}"
+                                Margin="4,2" />
+                        <Button Content="Reports"
+                                Command="{Binding ShowReportsCommand}"
+                                Classes.activeNav="{Binding IsReportsPage}"
+                                Margin="4,2" />
+                    </WrapPanel>
+                </Grid>
+
+                <!-- Recently used strip (hidden when empty) -->
+                <StackPanel IsVisible="{Binding IsOrderPage}" Spacing="4">
+                    <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding HasRecentItems}">
+                        <TextBlock Text="Recently used:"
+                                   FontSize="13"
+                                   FontWeight="SemiBold"
+                                   VerticalAlignment="Center" />
                         <ScrollViewer HorizontalScrollBarVisibility="Auto"
                                       VerticalScrollBarVisibility="Disabled">
                             <ItemsControl ItemsSource="{Binding RecentlyUsedItems}">
                                 <ItemsControl.ItemsPanel>
                                     <ItemsPanelTemplate>
-                                        <StackPanel Orientation="Horizontal" Spacing="8" />
+                                        <StackPanel Orientation="Horizontal" Spacing="6" />
                                     </ItemsPanelTemplate>
                                 </ItemsControl.ItemsPanel>
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate x:DataType="m:MenuItem">
                                         <Button Click="AddMenuItem_Click"
-                                                IsEnabled="{Binding IsAvailable}">
+                                                IsEnabled="{Binding IsAvailable}"
+                                                Padding="10,5">
                                             <TextBlock Text="{Binding DisplayName}"
+                                                       FontSize="13"
                                                        TextTrimming="CharacterEllipsis" />
                                         </Button>
                                     </DataTemplate>
@@ -95,490 +270,1569 @@
                             </ItemsControl>
                         </ScrollViewer>
                     </StackPanel>
-                    <StackPanel Grid.Column="1" Spacing="4">
-                        <TextBlock Text="Most ordered"
-                                   FontWeight="Bold" />
-                        <ScrollViewer HorizontalScrollBarVisibility="Auto"
-                                      VerticalScrollBarVisibility="Disabled">
-                            <ItemsControl ItemsSource="{Binding MostOrderedItems}">
-                                <ItemsControl.ItemsPanel>
-                                    <ItemsPanelTemplate>
-                                        <StackPanel Orientation="Horizontal" Spacing="8" />
-                                    </ItemsPanelTemplate>
-                                </ItemsControl.ItemsPanel>
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate x:DataType="m:MenuItem">
-                                        <Button Click="AddMenuItem_Click"
-                                                IsEnabled="{Binding IsAvailable}">
-                                            <TextBlock Text="{Binding DisplayName}"
-                                                       TextTrimming="CharacterEllipsis" />
-                                        </Button>
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
-                        </ScrollViewer>
-                    </StackPanel>
-                </Grid>
+                </StackPanel>
             </StackPanel>
         </Border>
 
+        <!-- Today Summary Page (Home) -->
         <Border Grid.Row="1"
                 Grid.ColumnSpan="2"
                 IsVisible="{Binding IsHomePage}"
-                Padding="32"
-                CornerRadius="12"
-                Background="#FFFCF8"
-                BorderBrush="#D8BFA9"
-                BorderThickness="1">
-            <StackPanel HorizontalAlignment="Center"
-                        VerticalAlignment="Center"
-                        Spacing="18">
-                <Image Source="avares://Capstone.Ui/Assets/logo.jpg"
-                       Height="320"
-                       Width="320"
-                       HorizontalAlignment="Center"
-                       Margin="0,0,0,12" />
-                <TextBlock Text="Welcome to The Cozy Cup Café"
-                           FontSize="30"
-                           FontWeight="Bold"
-                           HorizontalAlignment="Center" />
-                <TextBlock Text="What would you like to do?"
-                           FontSize="18"
-                           HorizontalAlignment="Center" />
-                <StackPanel Orientation="Horizontal"
+                Classes="surface"
+                Padding="28">
+            <Grid RowDefinitions="*,Auto"
+                  HorizontalAlignment="Center"
+                  MaxWidth="760"
+                  RowSpacing="28">
+                <StackPanel Grid.Row="0"
+                            Spacing="10"
                             HorizontalAlignment="Center"
-                            Spacing="16">
-                    <Button Content="Start a new order"
-                            Padding="24,16"
-                            FontSize="18"
-                            Command="{Binding ShowOrderCommand}" />
-                    <Button Content="Open inventory"
-                            Padding="24,16"
-                            FontSize="18"
-                            Command="{Binding ShowInventoryCommand}" />
+                            VerticalAlignment="Center">
+                    <Border CornerRadius="90"
+                            Width="180"
+                            Height="180"
+                            ClipToBounds="True"
+                            BorderBrush="#C89F7B"
+                            BorderThickness="2"
+                            HorizontalAlignment="Center">
+                        <Image Source="avares://Capstone.Ui/Assets/logo.jpg"
+                               Width="180"
+                               Height="180"
+                               Stretch="UniformToFill" />
+                    </Border>
+                    <TextBlock Text="Today at The Cozy Cup"
+                               FontSize="26"
+                               FontWeight="Bold"
+                               HorizontalAlignment="Center" />
+                    <TextBlock Text="{Binding InventoryBusinessDate}"
+                               FontSize="15"
+                               Opacity="0.8"
+                               HorizontalAlignment="Center" />
                 </StackPanel>
-                <TextBlock Text="{Binding InventoryBusinessDate}"
-                           HorizontalAlignment="Center"
-                           Opacity="0.75" />
-            </StackPanel>
+
+                <StackPanel Grid.Row="1" Spacing="20" Margin="0,0,0,12">
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="16">
+                        <Border Grid.Column="0" Classes="surface" Background="#F7E8D8" Padding="18">
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="Today's takings" FontSize="13" Foreground="#6F4E37" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding TodaysTakingsDisplay}" FontSize="22" FontWeight="Bold" Foreground="#4E342E" />
+                            </StackPanel>
+                        </Border>
+                        <Border Grid.Column="1" Classes="surface" Background="#EAF3EB" BorderBrush="#A5C9AA" Padding="18">
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="Completed orders" FontSize="13" Foreground="#2E7D32" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding TodaysOrderCount}" FontSize="22" FontWeight="Bold" Foreground="#1B5E20" />
+                            </StackPanel>
+                        </Border>
+                        <Border Grid.Column="2" Classes="surface" Background="#FFF3E0" BorderBrush="#E6B87D" Padding="18">
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="Low / out of stock" FontSize="13" Foreground="#C65102" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding LowStockCount, StringFormat='{}{0} items'}" FontSize="22" FontWeight="Bold" Foreground="#9A3B00" />
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <Button Content="Start a new order"
+                            Classes="primary"
+                            Padding="28,14"
+                            FontSize="16"
+                            HorizontalAlignment="Center"
+                            Command="{Binding ShowOrderCommand}" />
+                </StackPanel>
+            </Grid>
         </Border>
 
+        <!-- Inventory Page -->
         <Border Grid.Row="1"
                 Grid.ColumnSpan="2"
                 IsVisible="{Binding IsInventoryPage}"
-                Padding="20"
-                CornerRadius="8"
-                BorderBrush="#D8BFA9"
-                BorderThickness="1"
-                Background="#FFFCF8">
-            <Grid RowDefinitions="Auto,*" RowSpacing="12">
-                <StackPanel Grid.Row="0" Spacing="4">
-                    <TextBlock Text="Inventory"
-                               FontSize="24"
-                               FontWeight="Bold" />
-                    <TextBlock Text="{Binding InventoryBusinessDate}"
-                               FontWeight="SemiBold" />
-                    <TextBlock Text="Set each item's starting quantity for today. Sold orders reduce the remaining count; counts reset from these starting amounts on the next day."
-                               TextWrapping="Wrap" />
+                Classes="surface"
+                Padding="20">
+            <Grid RowDefinitions="Auto,Auto,*" RowSpacing="12">
+                <StackPanel Grid.Row="0" Spacing="10">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                        <StackPanel Grid.Column="0" Spacing="2">
+                            <TextBlock Text="Inventory" FontSize="22" FontWeight="Bold" />
+                            <TextBlock Text="{Binding InventoryBusinessDate}" FontSize="14" Opacity="0.8" />
+                        </StackPanel>
+                        <WrapPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Button Content="Menu Stock"
+                                    Margin="0,0,8,0"
+                                    Classes.activeNav="{Binding IsInventoryStockSection}"
+                                    Command="{Binding ShowInventoryStockCommand}" />
+                            <Button Content="Ingredients"
+                                    Margin="0,0,8,0"
+                                    Classes.activeNav="{Binding IsInventoryIngredientsSection}"
+                                    Command="{Binding ShowInventoryIngredientsCommand}" />
+                            <Button Content="Order to Supplier"
+                                    Margin="0,0,8,0"
+                                    Classes.activeNav="{Binding IsInventorySupplierOrderSection}"
+                                    Command="{Binding ShowInventorySupplierOrderCommand}" />
+                            <Button Content="+ Add Menu Item"
+                                    Classes.activeNav="{Binding IsInventoryAddItemSection}"
+                                    Command="{Binding ShowInventoryAddItemCommand}" />
+                        </WrapPanel>
+                    </Grid>
+
+                    <!-- Inventory Search, Sort, Edit & Delete bar (Menu Stock section) -->
+                    <Grid ColumnDefinitions="*,220,Auto,Auto" ColumnSpacing="10" IsVisible="{Binding IsInventoryStockSection}">
+                        <TextBox Grid.Column="0"
+                                 PlaceholderText="Search inventory by item, category or SKU..."
+                                 Text="{Binding InventorySearchFilter, Mode=TwoWay}" />
+                        <ComboBox Grid.Column="1"
+                                  ItemsSource="{Binding InventorySortOptions}"
+                                  SelectedItem="{Binding InventorySortOption, Mode=TwoWay}"
+                                  HorizontalAlignment="Stretch" />
+                        <Button Grid.Column="2"
+                                Content="Edit selected"
+                                Command="{Binding EditMenuItemCommand}" />
+                        <Button Grid.Column="3"
+                                Content="Delete selected"
+                                Classes="tertiary"
+                                Command="{Binding RemoveCommand}" />
+                    </Grid>
+
+                    <!-- Ingredients Search & Sort bar (Ingredients section) -->
+                    <Grid ColumnDefinitions="*,220" ColumnSpacing="10" IsVisible="{Binding IsInventoryIngredientsSection}">
+                        <TextBox Grid.Column="0"
+                                 PlaceholderText="Search ingredients or affected menu items..."
+                                 Text="{Binding IngredientSearchFilter, Mode=TwoWay}" />
+                        <ComboBox Grid.Column="1"
+                                  ItemsSource="{Binding InventorySortOptions}"
+                                  SelectedItem="{Binding IngredientSortOption, Mode=TwoWay}"
+                                  HorizontalAlignment="Stretch" />
+                    </Grid>
+
+                    <!-- Supplier Order Search & Filter bar -->
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="14" IsVisible="{Binding IsInventorySupplierOrderSection}">
+                        <TextBox Grid.Column="0"
+                                 PlaceholderText="Search sold-out supplier products or ingredients..."
+                                 Text="{Binding SupplierOrderSearchFilter, Mode=TwoWay}" />
+                        <CheckBox Grid.Column="1"
+                                  Content="Sold out &amp; low stock only"
+                                  IsChecked="{Binding SupplierOrderOnlyUrgent, Mode=TwoWay}"
+                                  VerticalAlignment="Center" />
+                    </Grid>
                 </StackPanel>
-                <ScrollViewer Grid.Row="1">
-                    <ItemsControl ItemsSource="{Binding InventoryItems}">
-                        <ItemsControl.ItemTemplate>
+
+                <Border Grid.Row="1"
+                        IsVisible="{Binding HasOutOfStockIngredients}"
+                        Padding="10"
+                        CornerRadius="6"
+                        Classes="alertWarning">
+                    <TextBlock Text="{Binding OutOfStockIngredientsAlert}" TextWrapping="Wrap" />
+                </Border>
+
+                <!-- Inventory Table -->
+                <Grid Grid.Row="2"
+                      RowDefinitions="Auto,*"
+                      IsVisible="{Binding IsInventoryStockSection}">
+                    <!-- Table Header -->
+                    <Border Grid.Row="0"
+                            Padding="12,8"
+                            Background="#F3E2D3"
+                            BorderBrush="#D8BFA9"
+                            BorderThickness="0,0,0,1">
+                        <Grid ColumnDefinitions="2*,1.2*,1.2*,95,90,1.5*,175" ColumnSpacing="10">
+                            <TextBlock Grid.Column="0" Text="Item" FontWeight="Bold" />
+                            <TextBlock Grid.Column="1" Text="Category" FontWeight="Bold" />
+                            <TextBlock Grid.Column="2" Text="SKU" FontWeight="Bold" />
+                            <TextBlock Grid.Column="3" Text="Start qty" FontWeight="Bold" />
+                            <TextBlock Grid.Column="4" Text="Remaining" FontWeight="Bold" />
+                            <TextBlock Grid.Column="5" Text="Status" FontWeight="Bold" />
+                            <TextBlock Grid.Column="6" Text="Actions" FontWeight="Bold" />
+                        </Grid>
+                    </Border>
+
+                    <!-- Table Rows -->
+                    <ListBox Grid.Row="1"
+                             Classes="inventoryTable"
+                             ItemsSource="{Binding FilteredInventoryItems}"
+                             SelectedItem="{Binding SelectedInventoryRow, Mode=TwoWay}"
+                             Background="Transparent"
+                             BorderThickness="0">
+                        <ListBox.ItemTemplate>
                             <DataTemplate x:DataType="vm:InventoryItemRow">
-                                <Border Padding="10"
-                                        Margin="2"
-                                        CornerRadius="6"
-                                        Background="#F8EEE4">
-                                    <Grid ColumnDefinitions="*,Auto,Auto,Auto,Auto"
-                                          ColumnSpacing="12">
-                                        <StackPanel Grid.Column="0" Spacing="2">
-                                            <TextBlock Text="{Binding DisplayName}"
-                                                       FontWeight="SemiBold" />
-                                            <StackPanel Orientation="Horizontal" Spacing="6">
-                                                <TextBlock Text="{Binding CategoryName}"
-                                                           FontSize="12"
-                                                           Opacity="0.75" />
-                                                <TextBlock Text="·" FontSize="12" Opacity="0.5" />
-                                                <TextBlock Text="{Binding OriginDisplay}"
-                                                           FontSize="12"
-                                                           Opacity="0.75" />
-                                            </StackPanel>
-                                            <TextBlock Text="{Binding Sku, StringFormat='SKU: {0}'}"
-                                                       FontSize="11"
-                                                       Opacity="0.6" />
-                                        </StackPanel>
-                                        <StackPanel Grid.Column="1" Spacing="2">
-                                            <TextBlock Text="Starting quantity" FontSize="11" />
-                                            <TextBox Width="100"
-                                                     Text="{Binding StartingQuantityInput, Mode=TwoWay}" />
-                                        </StackPanel>
-                                        <StackPanel Grid.Column="2" Spacing="2"
-                                                    VerticalAlignment="Center">
-                                            <TextBlock Text="Remaining" FontSize="11" />
-                                            <TextBlock Text="{Binding RemainingQuantity}"
-                                                       FontWeight="Bold" />
-                                        </StackPanel>
-                                        <TextBlock Grid.Column="3"
+                                <Border Padding="12,8"
+                                        BorderBrush="#E6D5C3"
+                                        BorderThickness="0,0,0,1">
+                                    <Grid ColumnDefinitions="2*,1.2*,1.2*,95,90,1.5*,175" ColumnSpacing="10">
+                                        <TextBlock Grid.Column="0"
+                                                   Text="{Binding DisplayName}"
+                                                   FontWeight="SemiBold"
+                                                   VerticalAlignment="Center"
+                                                   TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Grid.Column="1"
+                                                   Text="{Binding CategoryName}"
+                                                   VerticalAlignment="Center"
+                                                   Opacity="0.85" />
+                                        <TextBlock Grid.Column="2"
+                                                   Text="{Binding Sku}"
+                                                   FontSize="13"
+                                                   VerticalAlignment="Center"
+                                                   Opacity="0.75"
+                                                   TextTrimming="CharacterEllipsis" />
+                                        <TextBox Grid.Column="3"
+                                                 Width="84"
+                                                 HorizontalAlignment="Left"
+                                                 Text="{Binding StartingQuantityInput, Mode=TwoWay}" />
+                                        <TextBlock Grid.Column="4"
+                                                   Text="{Binding RemainingQuantity}"
+                                                   FontWeight="Bold"
+                                                   VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="5"
                                                    Text="{Binding StockStatus}"
                                                    VerticalAlignment="Center"
-                                                   FontWeight="SemiBold"
-                                                   Foreground="#A33A2B" />
-                                        <Button Grid.Column="4"
-                                                Content="Set today's stock"
-                                                VerticalAlignment="Center"
-                                                Click="SaveStartingStock_Click" />
+                                                   Classes.lowStockText="{Binding IsLowStock}"
+                                                   Classes.outOfStockText="{Binding IsOutOfStock}"
+                                                   TextTrimming="CharacterEllipsis" />
+                                        <StackPanel Grid.Column="6" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                            <Button Content="Set stock"
+                                                    IsEnabled="{Binding HasStartingQuantityChanged}"
+                                                    Click="SaveStartingStock_Click" />
+                                            <Button Content="Edit"
+                                                    Command="{Binding $parent[Window].DataContext.EditMenuItemCommand}"
+                                                    CommandParameter="{Binding}" />
+                                        </StackPanel>
                                     </Grid>
                                 </Border>
                             </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Grid>
+
+                <!-- Ingredients Out-of-Stock Management -->
+                <Grid Grid.Row="2"
+                      RowDefinitions="Auto,*"
+                      IsVisible="{Binding IsInventoryIngredientsSection}">
+                    <!-- Table Header -->
+                    <Border Grid.Row="0"
+                            Padding="12,8"
+                            Background="#F3E2D3"
+                            BorderBrush="#D8BFA9"
+                            BorderThickness="0,0,0,1">
+                        <Grid ColumnDefinitions="*,110,200,170" ColumnSpacing="12">
+                            <TextBlock Grid.Column="0" Text="Ingredient" FontWeight="Bold" />
+                            <TextBlock Grid.Column="1" Text="Units" FontWeight="Bold" />
+                            <TextBlock Grid.Column="2" Text="Status" FontWeight="Bold" />
+                            <TextBlock Grid.Column="3" Text="Action" FontWeight="Bold" />
+                        </Grid>
+                    </Border>
+
+                    <!-- Table Rows -->
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                        <ItemsControl ItemsSource="{Binding FilteredIngredientItems}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:IngredientStatusRow">
+                                    <Border Padding="12,10"
+                                            BorderBrush="#E6D5C3"
+                                            BorderThickness="0,0,0,1">
+                                        <Grid ColumnDefinitions="*,110,200,170" ColumnSpacing="12">
+                                            <StackPanel Grid.Column="0" Spacing="2" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding Name}" FontSize="15" FontWeight="SemiBold" />
+                                                <TextBlock Text="{Binding AffectedItemsSummary, StringFormat='Used in: {0}'}"
+                                                           FontSize="13"
+                                                           Opacity="0.8"
+                                                           TextWrapping="Wrap" />
+                                            </StackPanel>
+                                            <TextBlock Grid.Column="1"
+                                                       Text="{Binding EffectiveUnits}"
+                                                       FontWeight="Bold"
+                                                       VerticalAlignment="Center" />
+                                            <TextBlock Grid.Column="2"
+                                                       Text="{Binding StatusText}"
+                                                       VerticalAlignment="Center"
+                                                       FontWeight="SemiBold"
+                                                       Classes.lowStockText="{Binding IsLowStock}"
+                                                       Classes.outOfStockText="{Binding IsOutOfStock}"
+                                                       TextTrimming="CharacterEllipsis" />
+                                            <Button Grid.Column="3"
+                                                    Content="{Binding ActionButtonText}"
+                                                    VerticalAlignment="Center"
+                                                    Command="{Binding $parent[Window].DataContext.ToggleIngredientStockCommand}"
+                                                    CommandParameter="{Binding}" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </Grid>
+
+                <!-- Order to Supplier Management -->
+                <Grid Grid.Row="2"
+                      RowDefinitions="*,Auto,Auto"
+                      RowSpacing="12"
+                      IsVisible="{Binding IsInventorySupplierOrderSection}">
+                    <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
+                        <StackPanel Spacing="10">
+                            <Border Classes="surface"
+                                    Padding="18"
+                                    IsVisible="{Binding !HasSupplierOrderItems}">
+                                <TextBlock Text="No sold-out or low-stock supplier products or ingredients right now. Uncheck 'Sold out &amp; low stock only' to order other supplier items or ingredients."
+                                           Opacity="0.8"
+                                           TextWrapping="Wrap" />
+                            </Border>
+
+                            <ItemsControl ItemsSource="{Binding SupplierOrderItems}" IsVisible="{Binding HasSupplierOrderItems}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:SupplierOrderRow">
+                                        <Border Padding="12"
+                                                BorderBrush="#E6D5C3"
+                                                BorderThickness="0,0,0,1">
+                                            <Grid ColumnDefinitions="Auto,*,Auto,Auto,110" ColumnSpacing="12">
+                                                <CheckBox Grid.Column="0"
+                                                          IsChecked="{Binding IncludeInOrder, Mode=TwoWay}"
+                                                          VerticalAlignment="Center" />
+                                                <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                                        <TextBlock Text="{Binding Name}" FontSize="15" FontWeight="SemiBold" />
+                                                        <Border Background="#F3E2D3" CornerRadius="4" Padding="6,2" VerticalAlignment="Center">
+                                                            <TextBlock Text="{Binding KindLabel}" FontSize="11" FontWeight="Bold" Foreground="#6F4E37" />
+                                                        </Border>
+                                                    </StackPanel>
+                                                    <TextBlock Text="{Binding Detail}"
+                                                               FontSize="13"
+                                                               Opacity="0.8"
+                                                               TextWrapping="Wrap" />
+                                                </StackPanel>
+                                                <TextBlock Grid.Column="2"
+                                                           Text="{Binding CurrentStatus}"
+                                                           VerticalAlignment="Center"
+                                                           FontWeight="SemiBold"
+                                                           Classes.outOfStockText="{Binding IsUrgent}" />
+                                                <TextBlock Grid.Column="3"
+                                                           Text="Order qty:"
+                                                           VerticalAlignment="Center"
+                                                           FontSize="13"
+                                                           Opacity="0.8" />
+                                                <TextBox Grid.Column="4"
+                                                         Text="{Binding OrderQuantityInput, Mode=TwoWay}"
+                                                         VerticalAlignment="Center" />
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="10">
+                        <Button Content="Export Supplier Order (.txt)"
+                                Classes="exportBtn"
+                                Padding="16,10"
+                                Command="{Binding ExportSupplierOrderCommand}" />
+                        <Button Content="Receive &amp; Restock Selected"
+                                Classes="primary"
+                                Padding="16,10"
+                                Command="{Binding ReceiveSupplierOrderCommand}" />
+                    </StackPanel>
+
+                    <Border Grid.Row="2"
+                            IsVisible="{Binding HasOperationMessage}"
+                            Padding="10"
+                            CornerRadius="6"
+                            Classes.alertWarning="{Binding IsWarningMessage}"
+                            Classes.alertInfo="{Binding !IsWarningMessage}">
+                        <TextBlock Text="{Binding OperationMessage}" TextWrapping="Wrap" FontSize="13" />
+                    </Border>
+                </Grid>
+
+                <!-- Add / Edit Menu Item Form -->
+                <ScrollViewer Grid.Row="2"
+                              IsVisible="{Binding IsInventoryAddItemSection}"
+                              VerticalScrollBarVisibility="Auto">
+                    <StackPanel Spacing="14" MaxWidth="1120" HorizontalAlignment="Stretch">
+                        <TextBlock Text="{Binding AddOrEditItemHeading}" FontSize="19" FontWeight="Bold" />
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+                            <!-- Left Column: Core Details & Drink/Combo Specifics -->
+                            <StackPanel Grid.Column="0" Spacing="14">
+                                <Border Classes="surface" Padding="18">
+                                    <StackPanel Spacing="12">
+                                        <TextBlock Text="Basic Details" FontSize="17" FontWeight="Bold" />
+                                        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="10">
+                                            <StackPanel Grid.Row="0" Grid.Column="0" Spacing="4">
+                                                <TextBlock Text="Item name" FontSize="13" FontWeight="SemiBold" />
+                                                <TextBox PlaceholderText="e.g. Caramel Cortado" Text="{Binding NewItemName, Mode=TwoWay}" />
+                                            </StackPanel>
+                                            <StackPanel Grid.Row="0" Grid.Column="1" Spacing="4">
+                                                <TextBlock Text="Category" FontSize="13" FontWeight="SemiBold" />
+                                                <ComboBox ItemsSource="{Binding EditableCategories}"
+                                                          SelectedItem="{Binding NewItemCategory, Mode=TwoWay}"
+                                                          HorizontalAlignment="Stretch" />
+                                            </StackPanel>
+                                            <StackPanel Grid.Row="1" Grid.Column="0" Spacing="4">
+                                                <TextBlock Text="Type" FontSize="13" FontWeight="SemiBold" />
+                                                <ComboBox ItemsSource="{Binding NewItemKinds}"
+                                                          SelectedItem="{Binding NewItemKind, Mode=TwoWay}"
+                                                          HorizontalAlignment="Stretch" />
+                                            </StackPanel>
+                                            <StackPanel Grid.Row="1" Grid.Column="1" Spacing="4">
+                                                <TextBlock Text="Price (RON)" FontSize="13" FontWeight="SemiBold" />
+                                                <TextBox PlaceholderText="e.g. 16.50" Text="{Binding NewItemPriceInput, Mode=TwoWay}" />
+                                            </StackPanel>
+                                            <StackPanel Grid.Row="2" Grid.Column="0" Spacing="4">
+                                                <TextBlock Text="Origin" FontSize="13" FontWeight="SemiBold" />
+                                                <ComboBox ItemsSource="{Binding NewItemOrigins}"
+                                                          SelectedItem="{Binding NewItemOrigin, Mode=TwoWay}"
+                                                          HorizontalAlignment="Stretch" />
+                                            </StackPanel>
+                                            <StackPanel Grid.Row="2" Grid.Column="1" Spacing="4">
+                                                <TextBlock Text="Custom SKU (optional)" FontSize="13" FontWeight="SemiBold" />
+                                                <TextBox PlaceholderText="Auto-generated if blank" Text="{Binding NewItemSkuInput, Mode=TwoWay}" />
+                                            </StackPanel>
+                                            <StackPanel Grid.Row="3" Grid.Column="0" Spacing="4">
+                                                <TextBlock Text="VAT % (optional)" FontSize="13" FontWeight="SemiBold" />
+                                                <TextBox PlaceholderText="Category default (e.g. 11 or 21)" Text="{Binding NewItemVatPercentInput, Mode=TwoWay}" />
+                                            </StackPanel>
+                                            <StackPanel Grid.Row="3" Grid.Column="1" Spacing="4" IsVisible="{Binding IsNewItemPortionVisible}">
+                                                <TextBlock Text="Portion (ml or g)" FontSize="13" FontWeight="SemiBold" />
+                                                <TextBox PlaceholderText="Optional (e.g. 350 or 120)" Text="{Binding NewItemPortionInput, Mode=TwoWay}" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Drink Options -->
+                                <Border Classes="surface" Padding="18" IsVisible="{Binding IsNewItemDrink}">
+                                    <StackPanel Spacing="10">
+                                        <TextBlock Text="Drink Options" FontSize="17" FontWeight="Bold" />
+                                        <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                                            <StackPanel Grid.Column="0" Spacing="4">
+                                                <TextBlock Text="Default size" FontSize="13" FontWeight="SemiBold" />
+                                                <ComboBox ItemsSource="{Binding NewItemSizes}"
+                                                          SelectedItem="{Binding NewItemSize, Mode=TwoWay}"
+                                                          HorizontalAlignment="Stretch" />
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="1" Spacing="8" VerticalAlignment="Bottom">
+                                                <CheckBox Content="Hot drink" IsChecked="{Binding NewItemIsHot, Mode=TwoWay}" />
+                                                <CheckBox Content="Decaf" IsChecked="{Binding NewItemIsDecaf, Mode=TwoWay}" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Combo Parts -->
+                                <Border Classes="surface" Padding="18" IsVisible="{Binding IsNewItemCombo}">
+                                    <StackPanel Spacing="10">
+                                        <TextBlock Text="Combo Items" FontSize="17" FontWeight="Bold" />
+                                        <TextBlock Text="Select the menu items included in this combo:" FontSize="13" Opacity="0.8" />
+                                        <Border BorderBrush="#D8BFA9" BorderThickness="1" CornerRadius="6" Padding="8" MaxHeight="200">
+                                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                                <ItemsControl ItemsSource="{Binding NewItemComboPartOptions}">
+                                                    <ItemsControl.ItemTemplate>
+                                                        <DataTemplate x:DataType="vm:ComboPartOption">
+                                                            <CheckBox Content="{Binding DisplayLabel}"
+                                                                      IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                                                                      Margin="0,2" />
+                                                        </DataTemplate>
+                                                    </ItemsControl.ItemTemplate>
+                                                </ItemsControl>
+                                            </ScrollViewer>
+                                        </Border>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+
+                            <!-- Right Column: Prep, Stock, Availability, Ingredients & Allergens -->
+                            <StackPanel Grid.Column="1" Spacing="14">
+                                <Border Classes="surface" Padding="18">
+                                    <StackPanel Spacing="12">
+                                        <TextBlock Text="Prep, Stock &amp; Availability" FontSize="17" FontWeight="Bold" />
+                                        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="10">
+                                            <StackPanel Grid.Row="0" Grid.Column="0" Spacing="4">
+                                                <TextBlock Text="Prep time (minutes)" FontSize="13" FontWeight="SemiBold" />
+                                                <TextBox PlaceholderText="Drink: 3, Food: 3–8" Text="{Binding NewItemPrepMinutesInput, Mode=TwoWay}" />
+                                            </StackPanel>
+                                            <StackPanel Grid.Row="0" Grid.Column="1" Spacing="4">
+                                                <TextBlock Text="Starting stock qty" FontSize="13" FontWeight="SemiBold" />
+                                                <TextBox PlaceholderText="Default: 20" Text="{Binding NewItemStartingStockInput, Mode=TwoWay}" />
+                                            </StackPanel>
+                                            <StackPanel Grid.Row="1" Grid.Column="0" Spacing="4">
+                                                <TextBlock Text="Available from (optional)" FontSize="13" FontWeight="SemiBold" />
+                                                <TextBox PlaceholderText="HH:mm (e.g. 07:00)" Text="{Binding NewItemAvailableFromInput, Mode=TwoWay}" />
+                                            </StackPanel>
+                                            <StackPanel Grid.Row="1" Grid.Column="1" Spacing="4">
+                                                <TextBlock Text="Available until (optional)" FontSize="13" FontWeight="SemiBold" />
+                                                <TextBox PlaceholderText="HH:mm (e.g. 12:00)" Text="{Binding NewItemAvailableUntilInput, Mode=TwoWay}" />
+                                            </StackPanel>
+                                            <WrapPanel Grid.Row="2" Grid.ColumnSpan="2" Orientation="Horizontal" Margin="0,4,0,0">
+                                                <CheckBox Content="Available now" IsChecked="{Binding NewItemIsAvailable, Mode=TwoWay}" Margin="0,0,18,0" />
+                                                <CheckBox Content="Featured item" IsChecked="{Binding NewItemIsFeatured, Mode=TwoWay}" />
+                                            </WrapPanel>
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Classes="surface" Padding="18">
+                                    <StackPanel Spacing="12">
+                                        <TextBlock Text="Ingredients &amp; Allergens" FontSize="17" FontWeight="Bold" />
+                                        <StackPanel Spacing="4">
+                                            <TextBlock Text="Ingredients (comma-separated)" FontSize="13" FontWeight="SemiBold" />
+                                            <TextBox PlaceholderText="Type to search existing ingredients or add a new one..." Text="{Binding NewItemIngredientsInput, Mode=TwoWay}" />
+                                            <StackPanel Spacing="4" IsVisible="{Binding HasSuggestedIngredients}">
+                                                <TextBlock Text="Existing ingredients (click to reuse):" FontSize="12" Opacity="0.75" />
+                                                <ItemsControl ItemsSource="{Binding SuggestedIngredients}">
+                                                    <ItemsControl.ItemsPanel>
+                                                        <ItemsPanelTemplate>
+                                                            <WrapPanel Orientation="Horizontal" />
+                                                        </ItemsPanelTemplate>
+                                                    </ItemsControl.ItemsPanel>
+                                                    <ItemsControl.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <Button Content="{Binding}"
+                                                                    Margin="0,0,6,6"
+                                                                    Padding="8,4"
+                                                                    FontSize="12"
+                                                                    Command="{Binding $parent[Window].DataContext.SelectSuggestedIngredientCommand}"
+                                                                    CommandParameter="{Binding}" />
+                                                        </DataTemplate>
+                                                    </ItemsControl.ItemTemplate>
+                                                </ItemsControl>
+                                            </StackPanel>
+                                            <TextBlock Text="{Binding NewIngredientHint}"
+                                                       IsVisible="{Binding HasNewIngredientHint}"
+                                                       FontSize="12"
+                                                       Opacity="0.75"
+                                                       TextWrapping="Wrap" />
+                                        </StackPanel>
+                                        <StackPanel Spacing="6">
+                                            <TextBlock Text="Allergens" FontSize="13" FontWeight="SemiBold" />
+                                            <WrapPanel Orientation="Horizontal">
+                                                <CheckBox Content="Gluten" IsChecked="{Binding NewItemAllergenGluten, Mode=TwoWay}" Margin="0,0,14,6" />
+                                                <CheckBox Content="Milk" IsChecked="{Binding NewItemAllergenMilk, Mode=TwoWay}" Margin="0,0,14,6" />
+                                                <CheckBox Content="Eggs" IsChecked="{Binding NewItemAllergenEggs, Mode=TwoWay}" Margin="0,0,14,6" />
+                                                <CheckBox Content="Nuts" IsChecked="{Binding NewItemAllergenNuts, Mode=TwoWay}" Margin="0,0,14,6" />
+                                                <CheckBox Content="Soy" IsChecked="{Binding NewItemAllergenSoy, Mode=TwoWay}" Margin="0,0,14,6" />
+                                                <CheckBox Content="Fish" IsChecked="{Binding NewItemAllergenFish, Mode=TwoWay}" Margin="0,0,14,6" />
+                                                <CheckBox Content="Sesame" IsChecked="{Binding NewItemAllergenSesame, Mode=TwoWay}" Margin="0,0,14,6" />
+                                            </WrapPanel>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                        </Grid>
+
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <Button Content="{Binding SaveMenuItemButtonLabel}"
+                                    Classes="primary"
+                                    Padding="18,10"
+                                    FontSize="15"
+                                    Command="{Binding AddNewMenuItemCommand}" />
+                            <Button Content="Cancel edit"
+                                    Padding="14,10"
+                                    IsVisible="{Binding IsEditingMenuItem}"
+                                    Command="{Binding CancelEditMenuItemCommand}" />
+                            <Button Content="Reset form"
+                                    Padding="14,10"
+                                    IsVisible="{Binding !IsEditingMenuItem}"
+                                    Command="{Binding ResetNewItemFormCommand}" />
+                        </StackPanel>
+
+                        <Border IsVisible="{Binding HasOperationMessage}"
+                                Padding="10"
+                                CornerRadius="6"
+                                Classes.alertWarning="{Binding IsWarningMessage}"
+                                Classes.alertInfo="{Binding !IsWarningMessage}">
+                            <TextBlock Text="{Binding OperationMessage}" TextWrapping="Wrap" FontSize="13" />
+                        </Border>
+                    </StackPanel>
                 </ScrollViewer>
             </Grid>
         </Border>
 
+        <!-- New Order Page: 3-Column POS (Categories Sidebar | Menu Grid + Item Details | Current Order) -->
         <Grid Grid.Row="1"
-              Grid.Column="0"
+              Grid.ColumnSpan="2"
               IsVisible="{Binding IsOrderPage}"
-              RowDefinitions="Auto,Auto,*"
-              RowSpacing="10">
-            <Grid Grid.Row="0" ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="8">
-                <TextBox Grid.Column="0"
-                         PlaceholderText="Search by item, category or origin..."
-                         Text="{Binding Filter, Mode=TwoWay}" />
-                <ComboBox Grid.Column="1"
-                          Width="150"
-                          ItemsSource="{Binding OriginFilters}"
-                          SelectedItem="{Binding OriginFilter, Mode=TwoWay}" />
-                <ComboBox Grid.Column="2"
-                          Width="170"
-                          ItemsSource="{Binding Categories}"
-                          SelectedItem="{Binding CategoryFilter, Mode=TwoWay}" />
-                <Button Grid.Column="3"
-                        Content="Delete selected"
-                        Command="{Binding RemoveCommand}" />
+              ColumnDefinitions="195,*,360"
+              ColumnSpacing="14">
+
+            <!-- Left Sidebar: Categories -->
+            <Border Grid.Column="0" Classes="surface" Padding="10">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <ItemsControl ItemsSource="{Binding CategoryTiles}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:CategoryTile">
+                                <ToggleButton Classes="catNav"
+                                              Margin="0,0,0,4"
+                                              Command="{Binding $parent[Window].DataContext.SelectCategoryTileCommand}"
+                                              CommandParameter="{Binding}">
+                                    <ToggleButton.IsChecked>
+                                        <MultiBinding Converter="{StaticResource ValuesEqual}" Mode="OneWay">
+                                            <Binding Path="Name" />
+                                            <Binding Path="$parent[Window].DataContext.ActiveCategoryTileName" />
+                                        </MultiBinding>
+                                    </ToggleButton.IsChecked>
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
+                                        <TextBlock Grid.Column="0"
+                                                   Text="{Binding Name}"
+                                                   FontSize="14"
+                                                   FontWeight="SemiBold"
+                                                   TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Grid.Column="1"
+                                                   Text="{Binding ItemCount}"
+                                                   FontSize="13"
+                                                   Opacity="0.8" />
+                                    </Grid>
+                                </ToggleButton>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Border>
+
+            <!-- Center Column: Search + Recent Chips + Menu Grid + Bottom Item Details & Options -->
+            <Grid Grid.Column="1" RowDefinitions="Auto,Auto,*,Auto" RowSpacing="10">
+                <StackPanel Grid.Row="0" Spacing="8">
+                    <TextBox PlaceholderText="Search by item, category or SKU..."
+                             Text="{Binding Filter, Mode=TwoWay}" />
+                    <Border IsVisible="{Binding HasOutOfStockIngredients}"
+                            Padding="8,6"
+                            CornerRadius="6"
+                            Classes="alertWarning">
+                        <TextBlock Text="{Binding OutOfStockIngredientsAlert}" FontSize="13" TextWrapping="Wrap" />
+                    </Border>
+                </StackPanel>
+
+                <!-- Quick Picks (single horizontal row when items exist) -->
+                <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8">
+                    <TextBlock Text="Quick Picks"
+                               FontSize="13"
+                               FontWeight="SemiBold"
+                               Opacity="0.8"
+                               VerticalAlignment="Center" />
+                    <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+                        <ItemsControl ItemsSource="{Binding QuickPickItems}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <StackPanel Orientation="Horizontal" Spacing="6" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="m:MenuItem">
+                                    <Button Click="AddMenuItem_Click"
+                                            Padding="12,6"
+                                            CornerRadius="16"
+                                            Background="#F9EDE0"
+                                            BorderBrush="#C89F7B"
+                                            BorderThickness="1">
+                                        <TextBlock Text="{Binding DisplayName}" FontSize="13" FontWeight="SemiBold" Foreground="#6F4E37" />
+                                    </Button>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </StackPanel>
+
+                <!-- Menu Items Grid -->
+                <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+                    <ItemsControl ItemsSource="{Binding MenuSections}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:MenuCategorySection">
+                                <StackPanel Spacing="6" Margin="0,0,0,12">
+                                    <TextBlock Text="{Binding Name}" FontSize="15" FontWeight="Bold" Margin="2,0" />
+                                    <ItemsControl ItemsSource="{Binding Items}">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <WrapPanel Orientation="Horizontal" />
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate x:DataType="m:MenuItem">
+                                                <Border Width="206"
+                                                        Padding="12"
+                                                        Margin="0,0,8,8"
+                                                        CornerRadius="10"
+                                                        Cursor="Hand"
+                                                        PointerPressed="MenuItemCard_PointerPressed"
+                                                        Classes.soldOut="{Binding !IsAvailableNow}"
+                                                        Classes.available="{Binding IsAvailableNow}">
+                                                    <Grid RowDefinitions="Auto,Auto,Auto" RowSpacing="6">
+                                                        <StackPanel Grid.Row="0" Spacing="2">
+                                                            <TextBlock Text="{Binding DisplayName}"
+                                                                       FontSize="14"
+                                                                       FontWeight="SemiBold"
+                                                                       TextWrapping="Wrap" />
+                                                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
+                                                                <TextBlock Grid.Column="0"
+                                                                           Text="{Binding PortionDisplay}"
+                                                                           FontSize="12"
+                                                                           Opacity="0.75"
+                                                                           VerticalAlignment="Center" />
+                                                                <TextBlock Grid.Column="1"
+                                                                           Text="{Binding Price.Amount, StringFormat='{}{0:0.00} RON'}"
+                                                                           FontSize="14"
+                                                                           FontWeight="Bold"
+                                                                           VerticalAlignment="Center" />
+                                                            </Grid>
+                                                        </StackPanel>
+                                                        <TextBlock Grid.Row="1"
+                                                                   Text="{Binding AvailabilityBadge}"
+                                                                   Classes="availabilityText"
+                                                                   FontSize="12"
+                                                                   TextWrapping="Wrap" />
+                                                    </Grid>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+
+                <!-- Bottom Selected Item Details & Options Panel (combining clean Add bar + structured item details) -->
+                <Border Grid.Row="3"
+                        IsVisible="{Binding HasSelectedItem}"
+                        Classes="surface"
+                        Padding="14"
+                        MaxHeight="300">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel Spacing="10">
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                                <StackPanel Grid.Column="0" Spacing="2" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Selected.DisplayName}"
+                                               FontSize="17"
+                                               FontWeight="Bold" />
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <TextBlock Text="{Binding DetailsCategory}" FontSize="13" Opacity="0.8" />
+                                        <TextBlock Text="·" FontSize="13" Opacity="0.5" />
+                                        <TextBlock Text="{Binding DetailsPortion}" FontSize="13" FontWeight="SemiBold" />
+                                    </StackPanel>
+                                </StackPanel>
+                                <Button Grid.Column="1"
+                                        Content="{Binding AddPriceLabel, StringFormat='Add · {0}'}"
+                                        Classes="primary"
+                                        Padding="16,10"
+                                        VerticalAlignment="Center"
+                                        Command="{Binding AddToOrderCommand}"
+                                        CommandParameter="{Binding Selected}" />
+                            </Grid>
+
+                            <!-- Structured Details Grid (like previous design) -->
+                            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="8" RowSpacing="6">
+                                <Border Grid.Row="0" Grid.Column="0" Padding="8" CornerRadius="6" Background="#F3E2D3">
+                                    <StackPanel Spacing="2">
+                                        <TextBlock Text="Availability" FontSize="12" FontWeight="Bold" />
+                                        <TextBlock Text="{Binding DetailsAvailability}"
+                                                   Classes="availabilityText"
+                                                   FontSize="13"
+                                                   TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </Border>
+                                <Border Grid.Row="0" Grid.Column="1" Padding="8" CornerRadius="6" Background="#F3E2D3"
+                                        Classes.alertWarning="{Binding ShowLowStockWarning}">
+                                    <StackPanel Spacing="2">
+                                        <TextBlock Text="Inventory" FontSize="12" FontWeight="Bold" />
+                                        <TextBlock Text="{Binding DetailsStockStatus}" FontSize="13" FontWeight="SemiBold" />
+                                    </StackPanel>
+                                </Border>
+                                <Border Grid.Row="1" Grid.Column="0" Padding="8" CornerRadius="6" Background="#F8EEE4">
+                                    <StackPanel Spacing="2">
+                                        <TextBlock Text="Ingredients" FontSize="12" FontWeight="Bold" />
+                                        <TextBlock Text="{Binding DetailsIngredients}" FontSize="13" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </Border>
+                                <Border Grid.Row="1" Grid.Column="1" Padding="8" CornerRadius="6" Background="#F8EEE4">
+                                    <StackPanel Spacing="2">
+                                        <TextBlock Text="Allergens" FontSize="12" FontWeight="Bold" />
+                                        <TextBlock Text="{Binding DetailsAllergens}" FontSize="13" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+
+                            <!-- Chip Options (Size +20%, Milk, Syrup, Sugar, Bread) -->
+                            <StackPanel IsVisible="{Binding CanCustomizeSelected}" Spacing="6">
+                                <WrapPanel Orientation="Horizontal">
+                                    <CheckBox Content="{Binding UpgradeToLargeLabel}"
+                                              IsVisible="{Binding CanUpgradeToLarge}"
+                                              IsChecked="{Binding UpgradeToLarge, Mode=TwoWay}"
+                                              Margin="0,0,14,0"
+                                              FontSize="13"
+                                              FontWeight="SemiBold" />
+                                    <CheckBox Content="Add whipped cream (+2.50 RON)"
+                                              IsVisible="{Binding CanAddWhippedCream}"
+                                              IsChecked="{Binding AddWhippedCream, Mode=TwoWay}"
+                                              FontSize="13"
+                                              FontWeight="SemiBold" />
+                                </WrapPanel>
+
+                                <StackPanel Spacing="4" IsVisible="{Binding CanCustomizeMilk}">
+                                    <TextBlock Text="Milk" FontSize="13" FontWeight="SemiBold" />
+                                    <ItemsControl ItemsSource="{Binding AvailableMilkOptions}">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate><WrapPanel Orientation="Horizontal" /></ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <ToggleButton Classes="chip"
+                                                              Content="{Binding}"
+                                                              Command="{Binding $parent[Window].DataContext.SelectMilkOptionCommand}"
+                                                              CommandParameter="{Binding}">
+                                                    <ToggleButton.IsChecked>
+                                                        <MultiBinding Converter="{StaticResource ValuesEqual}" Mode="OneWay">
+                                                            <Binding />
+                                                            <Binding Path="$parent[Window].DataContext.SelectedMilkOption" />
+                                                        </MultiBinding>
+                                                    </ToggleButton.IsChecked>
+                                                </ToggleButton>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+
+                                <StackPanel Spacing="4" IsVisible="{Binding CanCustomizeSyrup}">
+                                    <TextBlock Text="Syrup" FontSize="13" FontWeight="SemiBold" />
+                                    <ItemsControl ItemsSource="{Binding AvailableSyrupOptions}">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate><WrapPanel Orientation="Horizontal" /></ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <ToggleButton Classes="chip"
+                                                              Content="{Binding}"
+                                                              Command="{Binding $parent[Window].DataContext.SelectSyrupOptionCommand}"
+                                                              CommandParameter="{Binding}">
+                                                    <ToggleButton.IsChecked>
+                                                        <MultiBinding Converter="{StaticResource ValuesEqual}" Mode="OneWay">
+                                                            <Binding />
+                                                            <Binding Path="$parent[Window].DataContext.SelectedSyrupOption" />
+                                                        </MultiBinding>
+                                                    </ToggleButton.IsChecked>
+                                                </ToggleButton>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+
+                                <StackPanel Spacing="4" IsVisible="{Binding CanCustomizeSugar}">
+                                    <TextBlock Text="Sugar" FontSize="13" FontWeight="SemiBold" />
+                                    <ItemsControl ItemsSource="{Binding AvailableSugarOptions}">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate><WrapPanel Orientation="Horizontal" /></ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <ToggleButton Classes="chip"
+                                                              Content="{Binding}"
+                                                              Command="{Binding $parent[Window].DataContext.SelectSugarOptionCommand}"
+                                                              CommandParameter="{Binding}">
+                                                    <ToggleButton.IsChecked>
+                                                        <MultiBinding Converter="{StaticResource ValuesEqual}" Mode="OneWay">
+                                                            <Binding />
+                                                            <Binding Path="$parent[Window].DataContext.SelectedSugarOption" />
+                                                        </MultiBinding>
+                                                    </ToggleButton.IsChecked>
+                                                </ToggleButton>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+
+                                <StackPanel Spacing="4" IsVisible="{Binding CanCustomizeBread}">
+                                    <TextBlock Text="Bread" FontSize="13" FontWeight="SemiBold" />
+                                    <ItemsControl ItemsSource="{Binding AvailableBreadOptions}">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate><WrapPanel Orientation="Horizontal" /></ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <ToggleButton Classes="chip"
+                                                              Content="{Binding}"
+                                                              Command="{Binding $parent[Window].DataContext.SelectBreadOptionCommand}"
+                                                              CommandParameter="{Binding}">
+                                                    <ToggleButton.IsChecked>
+                                                        <MultiBinding Converter="{StaticResource ValuesEqual}" Mode="OneWay">
+                                                            <Binding />
+                                                            <Binding Path="$parent[Window].DataContext.SelectedBreadOption" />
+                                                        </MultiBinding>
+                                                    </ToggleButton.IsChecked>
+                                                </ToggleButton>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                                <StackPanel Spacing="4" IsVisible="{Binding CanRemoveIngredients}">
+                                    <TextBlock Text="Remove ingredients (Made in House)" FontSize="13" FontWeight="SemiBold" />
+                                    <ItemsControl ItemsSource="{Binding RemovableIngredients}">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate><WrapPanel Orientation="Horizontal" /></ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate x:DataType="vm:RemovableIngredientOption">
+                                                <ToggleButton Classes="chip"
+                                                              Content="{Binding ChipLabel}"
+                                                              IsChecked="{Binding IsRemoved, Mode=TwoWay}" />
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </StackPanel>
+
+                            <Expander Header="More item details" IsExpanded="False" Padding="0">
+                                <TextBlock Text="{Binding DetailsMore}" FontSize="13" Opacity="0.85" TextWrapping="Wrap" Margin="0,4,0,0" />
+                            </Expander>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
             </Grid>
 
-            <ScrollViewer Grid.Row="1"
-                          HorizontalScrollBarVisibility="Auto"
-                          VerticalScrollBarVisibility="Disabled"
-                          Margin="0,6,0,0">
-                <ItemsControl ItemsSource="{Binding Categories}">
-                    <ItemsControl.ItemsPanel>
-                        <ItemsPanelTemplate>
-                            <StackPanel Orientation="Horizontal" Spacing="6" />
-                        </ItemsPanelTemplate>
-                    </ItemsControl.ItemsPanel>
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate>
-                            <Button Content="{Binding .}"
-                                    Click="SelectCategory_Click" />
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
-            </ScrollViewer>
+            <!-- Right Column: Current Order -->
+            <Border Grid.Column="2" Classes="surface" Padding="16">
+                <Grid RowDefinitions="Auto,*,Auto" RowSpacing="10">
+                    <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                        <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding OrderItemCount, StringFormat='Order ({0})'}"
+                                       FontSize="20"
+                                       FontWeight="Bold" />
+                            <TextBlock Text="{Binding SelectedServiceMode}"
+                                       FontSize="13"
+                                       Opacity="0.75"
+                                       VerticalAlignment="Center" />
+                        </StackPanel>
+                        <Button Grid.Column="1"
+                                Content="Remove line"
+                                Classes="tertiary"
+                                Command="{Binding RemoveOrderLineCommand}" />
+                    </Grid>
 
-            <ScrollViewer Grid.Row="2">
-                <ItemsControl ItemsSource="{Binding MenuSections}">
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate x:DataType="vm:MenuCategorySection">
-                            <StackPanel Spacing="4" Margin="0,0,0,10">
-                                <TextBlock Text="{Binding Name}"
-                                           FontSize="16"
+                    <ListBox Grid.Row="1"
+                             ItemsSource="{Binding OrderLines}"
+                             SelectedItem="{Binding SelectedOrderLine, Mode=TwoWay}"
+                             Background="#F8EEE4"
+                             CornerRadius="8">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="m:OrderLine">
+                                <Grid ColumnDefinitions="*,Auto,Auto" Margin="2" ColumnSpacing="8">
+                                    <StackPanel Grid.Column="0" Spacing="2" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding Item.DisplayName}"
+                                                   FontSize="14"
+                                                   FontWeight="SemiBold"
+                                                   TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Text="{Binding AddonDetailsText}"
+                                                   FontSize="12"
+                                                   Opacity="0.8"
+                                                   TextWrapping="Wrap"
+                                                   IsVisible="{Binding HasAddons}" />
+                                        <TextBlock Text="{Binding AddonTotalText}"
+                                                   FontSize="12"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="#6F4E37"
+                                                   IsVisible="{Binding HasAddonCharge}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                                        <Button Content="-"
+                                                Padding="8,4"
+                                                FontWeight="Bold"
+                                                Command="{Binding $parent[Window].DataContext.DecrementOrderLineCommand}"
+                                                CommandParameter="{Binding}" />
+                                        <TextBlock Text="{Binding Quantity}"
+                                                   MinWidth="24"
+                                                   TextAlignment="Center"
+                                                   FontSize="14"
+                                                   FontWeight="Bold"
+                                                   VerticalAlignment="Center" />
+                                        <Button Content="+"
+                                                Padding="8,4"
+                                                FontWeight="Bold"
+                                                Command="{Binding $parent[Window].DataContext.IncrementOrderLineCommand}"
+                                                CommandParameter="{Binding}" />
+                                    </StackPanel>
+                                    <TextBlock Grid.Column="2"
+                                               Text="{Binding DisplayLineTotal, StringFormat='{}{0:0.00}'}"
+                                               MinWidth="54"
+                                               TextAlignment="Right"
+                                               FontSize="14"
+                                               FontWeight="Bold"
+                                               VerticalAlignment="Center" />
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+
+                    <StackPanel Grid.Row="2" Spacing="8">
+                        <Border BorderBrush="#E6D5C3" BorderThickness="0,1,0,0" Padding="0,8,0,0">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <TextBlock Grid.Column="0"
+                                           Text="{Binding OrderVatTotal, StringFormat='VAT included: {0:0.00}'}"
+                                           FontSize="13"
+                                           Opacity="0.85"
+                                           VerticalAlignment="Center" />
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6">
+                                    <TextBlock Text="Total:" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                    <TextBlock Text="{Binding OrderTotal, StringFormat='{}{0:0.00}'}" FontSize="20" FontWeight="Bold" />
+                                    <TextBlock Text="{Binding OrderCurrency}" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <Button Content="{Binding CheckoutButtonLabel}"
+                                Classes="primary"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Center"
+                                Padding="16,12"
+                                FontSize="16"
+                                Command="{Binding ShowCheckoutCommand}" />
+
+                        <Border IsVisible="{Binding HasOperationMessage}"
+                                Padding="10"
+                                CornerRadius="6"
+                                Classes.alertWarning="{Binding IsWarningMessage}"
+                                Classes.alertInfo="{Binding !IsWarningMessage}">
+                            <TextBlock Text="{Binding OperationMessage}" TextWrapping="Wrap" FontSize="13" />
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Dedicated Checkout Page: 3-Column Layout (Review Order | Paper Receipt | Payment & Tender) -->
+        <Grid Grid.Row="1"
+              Grid.ColumnSpan="2"
+              IsVisible="{Binding IsCheckoutPage}"
+              ColumnDefinitions="1.15*,0.85*,1.05*"
+              ColumnSpacing="14">
+            <!-- Left Column: Review Order + More Options -->
+            <Border Grid.Column="0" Classes="surface" Padding="16">
+                <Grid RowDefinitions="Auto,*,Auto" RowSpacing="10">
+                    <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                        <StackPanel Grid.Column="0" Spacing="2">
+                            <TextBlock Text="Review order" FontSize="22" FontWeight="Bold" />
+                            <TextBlock Text="{Binding OrderItemCount, StringFormat='{}{0} items'}"
+                                       FontSize="14"
+                                       Opacity="0.8" />
+                        </StackPanel>
+                        <WrapPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Button Content="← Back to order" Classes="tertiary" Command="{Binding BackToOrderCommand}" Margin="2" />
+                            <Button Content="Remove line" Classes="tertiary" Command="{Binding RemoveOrderLineCommand}" Margin="2" />
+                        </WrapPanel>
+                    </Grid>
+
+                    <ListBox Grid.Row="1"
+                             ItemsSource="{Binding OrderLines}"
+                             SelectedItem="{Binding SelectedOrderLine, Mode=TwoWay}"
+                             Background="#F8EEE4"
+                             CornerRadius="8">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="m:OrderLine">
+                                <Grid ColumnDefinitions="*,Auto,Auto" Margin="4" ColumnSpacing="10">
+                                    <StackPanel Grid.Column="0" Spacing="2">
+                                        <TextBlock Text="{Binding Item.DisplayName}" FontWeight="SemiBold" />
+                                        <TextBlock Text="{Binding AddonDetailsText}"
+                                                   FontSize="12"
+                                                   Opacity="0.8"
+                                                   TextWrapping="Wrap"
+                                                   IsVisible="{Binding HasAddons}" />
+                                        <TextBlock Text="{Binding AddonTotalText}"
+                                                   FontSize="12"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="#6F4E37"
+                                                   IsVisible="{Binding HasAddonCharge}" />
+                                        <TextBlock Text="{Binding DiscountDisplay}"
+                                                   FontSize="12"
+                                                   FontWeight="Bold"
+                                                   Foreground="#2E7D32"
+                                                   IsVisible="{Binding HasDiscount}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                                        <Button Content="-"
+                                                Padding="8,4"
+                                                FontWeight="Bold"
+                                                Command="{Binding $parent[Window].DataContext.DecrementOrderLineCommand}"
+                                                CommandParameter="{Binding}" />
+                                        <TextBlock Text="{Binding Quantity}"
+                                                   MinWidth="24"
+                                                   TextAlignment="Center"
+                                                   FontWeight="Bold"
+                                                   VerticalAlignment="Center" />
+                                        <Button Content="+"
+                                                Padding="8,4"
+                                                FontWeight="Bold"
+                                                Command="{Binding $parent[Window].DataContext.IncrementOrderLineCommand}"
+                                                CommandParameter="{Binding}" />
+                                    </StackPanel>
+                                    <TextBlock Grid.Column="2"
+                                               Text="{Binding DisplayLineTotal, StringFormat='{}{0:0.00}'}"
+                                               VerticalAlignment="Center"
+                                               FontWeight="Bold" />
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+
+                    <!-- Always-visible Packaging Extras, Discounts & Currency Conversion -->
+                    <StackPanel Grid.Row="2" Spacing="10">
+                        <Border Padding="10" CornerRadius="8" Background="#F8EEE4" BorderBrush="#D8BFA9" BorderThickness="1">
+                            <StackPanel Spacing="6">
+                                <TextBlock Text="Extras (bags &amp; takeaway)" FontSize="13" FontWeight="SemiBold" />
+                                <WrapPanel Orientation="Horizontal">
+                                    <Button Content="+ Paper Bag (0.50)" Margin="0,0,6,4" Padding="10,6" Command="{Binding AddCheckoutExtraCommand}" CommandParameter="bag" />
+                                    <Button Content="+ To-Go Cup (1.00)" Margin="0,0,6,4" Padding="10,6" Command="{Binding AddCheckoutExtraCommand}" CommandParameter="cup" />
+                                    <Button Content="+ Wooden Cutlery (0.50)" Margin="0,0,6,4" Padding="10,6" Command="{Binding AddCheckoutExtraCommand}" CommandParameter="cutlery" />
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Padding="10" CornerRadius="8" Background="#F8EEE4" BorderBrush="#D8BFA9" BorderThickness="1">
+                            <StackPanel Spacing="8">
+                                <WrapPanel Orientation="Horizontal">
+                                    <TextBlock Text="Discount %" VerticalAlignment="Center" Margin="0,0,8,0" FontWeight="SemiBold" />
+                                    <TextBox Width="70"
+                                             PlaceholderText="0"
+                                             Margin="0,0,8,0"
+                                             Text="{Binding DiscountInput, Mode=TwoWay}" />
+                                    <Button Content="Apply to order" Margin="0,0,6,0" Command="{Binding ApplyDiscountCommand}" />
+                                    <Button Content="Apply to item" Margin="0,0,8,0" Command="{Binding ApplyLineDiscountCommand}" />
+                                    <TextBlock Text="{Binding AppliedDiscountPercent, StringFormat='Order: {0:0.#}% off'}"
+                                               VerticalAlignment="Center"
+                                               FontWeight="Bold" />
+                                </WrapPanel>
+                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                    <TextBlock Text="Quick:" VerticalAlignment="Center" FontSize="13" Opacity="0.8" />
+                                    <Button Content="5%" Padding="8,4" Command="{Binding ApplyPresetDiscountCommand}" CommandParameter="5" />
+                                    <Button Content="10%" Padding="8,4" Command="{Binding ApplyPresetDiscountCommand}" CommandParameter="10" />
+                                    <Button Content="15%" Padding="8,4" Command="{Binding ApplyPresetDiscountCommand}" CommandParameter="15" />
+                                    <Button Content="20%" Padding="8,4" Command="{Binding ApplyPresetDiscountCommand}" CommandParameter="20" />
+                                    <Button Content="Clear" Classes="tertiary" Command="{Binding ApplyPresetDiscountCommand}" CommandParameter="0" />
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <TextBlock Text="Convert to" VerticalAlignment="Center" FontWeight="SemiBold" />
+                                    <ComboBox Width="90"
+                                              ItemsSource="{Binding SupportedCurrencies}"
+                                              SelectedItem="{Binding TargetCurrency, Mode=TwoWay}" />
+                                    <Button Content="Convert total" Command="{Binding ConvertOrderCommand}" />
+                                    <TextBlock Text="{Binding ConvertedOrderDisplay}" VerticalAlignment="Center" FontWeight="Bold" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Center Column: Paper-Style Receipt Preview -->
+            <Border Grid.Column="1" Classes="surface" Padding="16">
+                <Grid RowDefinitions="Auto,*" RowSpacing="10">
+                    <TextBlock Grid.Row="0" Text="Receipt preview" FontSize="15" FontWeight="SemiBold" Opacity="0.85" />
+                    <Border Grid.Row="1"
+                            Padding="16"
+                            BorderThickness="1"
+                            BorderBrush="#D8BFA9"
+                            CornerRadius="6"
+                            Background="#FFFFFF"
+                            BoxShadow="0 2 8 0 #18000000">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <TextBlock Text="{Binding ReceiptPreview}"
+                                       FontFamily="monospace"
+                                       FontSize="13"
+                                       TextWrapping="Wrap" />
+                        </ScrollViewer>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- Right Column: Order Type, Payment Method, Cash Tender & Take Payment -->
+            <Border Grid.Column="2" Classes="surface" Padding="16">
+                <Grid RowDefinitions="*,Auto" RowSpacing="12">
+                    <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
+                        <StackPanel Spacing="12">
+                            <StackPanel Spacing="6">
+                                <TextBlock Text="Order type" FontSize="13" FontWeight="SemiBold" Opacity="0.85" />
+                                <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                                    <Button Grid.Column="0"
+                                            Content="Dine-in"
+                                            HorizontalAlignment="Stretch"
+                                            HorizontalContentAlignment="Center"
+                                            CornerRadius="18"
+                                            Classes.activeNav="{Binding IsDineInSelected}"
+                                            Command="{Binding SelectServiceModeCommand}"
+                                            CommandParameter="Dine-in" />
+                                    <Button Grid.Column="1"
+                                            Content="Takeaway"
+                                            HorizontalAlignment="Stretch"
+                                            HorizontalContentAlignment="Center"
+                                            CornerRadius="18"
+                                            Classes.activeNav="{Binding IsTakeawaySelected}"
+                                            Command="{Binding SelectServiceModeCommand}"
+                                            CommandParameter="Takeaway" />
+                                </Grid>
+                            </StackPanel>
+
+                            <StackPanel Spacing="6">
+                                <TextBlock Text="Payment method" FontSize="13" FontWeight="SemiBold" Opacity="0.85" />
+                                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                                    <Button Grid.Column="0"
+                                            Content="Cash"
+                                            HorizontalAlignment="Stretch"
+                                            HorizontalContentAlignment="Center"
+                                            CornerRadius="18"
+                                            Classes.activeNav="{Binding IsCashSelected}"
+                                            Command="{Binding SelectPaymentMethodCommand}"
+                                            CommandParameter="Cash" />
+                                    <Button Grid.Column="1"
+                                            Content="Card"
+                                            HorizontalAlignment="Stretch"
+                                            HorizontalContentAlignment="Center"
+                                            CornerRadius="18"
+                                            Classes.activeNav="{Binding IsCardSelected}"
+                                            Command="{Binding SelectPaymentMethodCommand}"
+                                            CommandParameter="Card" />
+                                    <Button Grid.Column="2"
+                                            Content="Mobile wallet"
+                                            HorizontalAlignment="Stretch"
+                                            HorizontalContentAlignment="Center"
+                                            CornerRadius="18"
+                                            Classes.activeNav="{Binding IsMobileWalletSelected}"
+                                            Command="{Binding SelectPaymentMethodCommand}"
+                                            CommandParameter="Mobile wallet" />
+                                </Grid>
+                            </StackPanel>
+
+                            <StackPanel Spacing="6">
+                                <TextBlock Text="Pay in currency" FontSize="13" FontWeight="SemiBold" Opacity="0.85" />
+                                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                                    <Button Grid.Column="0"
+                                            Content="RON"
+                                            HorizontalAlignment="Stretch"
+                                            HorizontalContentAlignment="Center"
+                                            CornerRadius="18"
+                                            Classes.activeNav="{Binding IsRonPaymentSelected}"
+                                            Command="{Binding SelectPaymentCurrencyCommand}"
+                                            CommandParameter="RON" />
+                                    <Button Grid.Column="1"
+                                            Content="EUR"
+                                            HorizontalAlignment="Stretch"
+                                            HorizontalContentAlignment="Center"
+                                            CornerRadius="18"
+                                            Classes.activeNav="{Binding IsEurPaymentSelected}"
+                                            Command="{Binding SelectPaymentCurrencyCommand}"
+                                            CommandParameter="EUR" />
+                                    <Button Grid.Column="2"
+                                            Content="USD"
+                                            HorizontalAlignment="Stretch"
+                                            HorizontalContentAlignment="Center"
+                                            CornerRadius="18"
+                                            Classes.activeNav="{Binding IsUsdPaymentSelected}"
+                                            Command="{Binding SelectPaymentCurrencyCommand}"
+                                            CommandParameter="USD" />
+                                </Grid>
+                            </StackPanel>
+
+                            <!-- Cash Tender Section -->
+                            <StackPanel IsVisible="{Binding IsCashSelected}" Spacing="8">
+                                <TextBlock Text="{Binding OrderCurrency, StringFormat='Cash received ({0})'}"
+                                           FontSize="13"
+                                           FontWeight="SemiBold"
+                                           Opacity="0.85" />
+                                <TextBox FontSize="18"
+                                         FontWeight="Bold"
+                                         Padding="12,10"
+                                         PlaceholderText="0.00"
+                                         Text="{Binding CashReceivedInput, Mode=TwoWay}" />
+                                <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="6">
+                                    <Button Grid.Column="0" Content="Exact" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" CornerRadius="16" Command="{Binding SetCashExactCommand}" />
+                                    <Button Grid.Column="1" Content="50" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" CornerRadius="16" Command="{Binding SetCashAmountCommand}" CommandParameter="50" />
+                                    <Button Grid.Column="2" Content="100" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" CornerRadius="16" Command="{Binding SetCashAmountCommand}" CommandParameter="100" />
+                                    <Button Grid.Column="3" Content="200" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" CornerRadius="16" Command="{Binding SetCashAmountCommand}" CommandParameter="200" />
+                                </Grid>
+                                <Border Padding="12" CornerRadius="8" Background="#F3E2D3">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <TextBlock Grid.Column="0" Text="Change due" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="1"
+                                                   Text="{Binding CashChangeDueDisplay}"
+                                                   FontSize="17"
+                                                   FontWeight="Bold"
+                                                   Classes.outOfStockText="{Binding IsCashInsufficient}"
+                                                   VerticalAlignment="Center" />
+                                    </Grid>
+                                </Border>
+                            </StackPanel>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <StackPanel Grid.Row="1" Spacing="8">
+                        <Border BorderBrush="#D8BFA9" BorderThickness="0,1,0,0" Padding="0,10,0,0">
+                            <StackPanel Spacing="4">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <TextBlock Grid.Column="0" Text="VAT included" FontSize="13" Opacity="0.8" />
+                                    <TextBlock Grid.Column="1" Text="{Binding OrderVatTotal, StringFormat='{}{0:0.00}'}" FontSize="13" />
+                                </Grid>
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <TextBlock Grid.Column="0" Text="Total" FontSize="16" FontWeight="Bold" VerticalAlignment="Center" />
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6">
+                                        <TextBlock Text="{Binding OrderTotal, StringFormat='{}{0:0.00}'}" FontSize="22" FontWeight="Bold" />
+                                        <TextBlock Text="{Binding OrderCurrency}" FontSize="14" FontWeight="Bold" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <Button Content="{Binding TakePaymentButtonLabel}"
+                                Classes="primary"
+                                Padding="16,13"
+                                FontSize="16"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Center"
+                                Command="{Binding CheckoutCommand}" />
+
+                        <Border IsVisible="{Binding HasOperationMessage}"
+                                Padding="10"
+                                CornerRadius="6"
+                                Classes.alertWarning="{Binding IsWarningMessage}"
+                                Classes.alertInfo="{Binding !IsWarningMessage}">
+                            <TextBlock Text="{Binding OperationMessage}" TextWrapping="Wrap" FontSize="13" />
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Reports Page -->
+        <Border Grid.Row="1"
+                Grid.ColumnSpan="2"
+                IsVisible="{Binding IsReportsPage}"
+                Classes="surface"
+                Padding="20">
+            <Grid RowDefinitions="Auto,Auto,*,Auto" RowSpacing="14">
+                <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                    <StackPanel Grid.Column="0" Spacing="2" VerticalAlignment="Center">
+                        <TextBlock Text="Daily Reports" FontSize="22" FontWeight="Bold" />
+                        <TextBlock Text="{Binding InventoryBusinessDate}" FontSize="14" Opacity="0.8" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                        <Button Content="↻ Refresh"
+                                Padding="12,8"
+                                CornerRadius="8"
+                                Command="{Binding RefreshReportsCommand}" />
+                        <Border Background="#FAF1E6"
+                                BorderBrush="#D8BFA9"
+                                BorderThickness="1"
+                                CornerRadius="10"
+                                Padding="8,6">
+                            <WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="Export:"
+                                           FontSize="12"
                                            FontWeight="Bold"
-                                           Margin="4" />
-                                <ItemsControl ItemsSource="{Binding Items}">
-                                    <ItemsControl.ItemTemplate>
-                                        <DataTemplate x:DataType="m:MenuItem">
-                                            <Border Padding="6"
-                                                    Margin="2"
-                                                    CornerRadius="6"
-                                                    Classes.soldOut="{Binding !IsAvailable}"
-                                                    Classes.available="{Binding IsAvailable}">
-                                                <Grid ColumnDefinitions="*,Auto,Auto"
-                                                      RowDefinitions="Auto"
-                                                      ColumnSpacing="8">
-                                                    <StackPanel Grid.Row="0"
-                                                                Grid.Column="0"
-                                                                Spacing="2">
-                                                        <TextBlock Text="{Binding DisplayName}"
-                                                                   FontWeight="SemiBold" />
-                                                        <StackPanel Orientation="Horizontal" Spacing="6">
-                                                            <TextBlock Text="{Binding Allergens, StringFormat='Allergens: {0}'}"
-                                                                       FontSize="12"
-                                                                       Opacity="0.8" />
-                                                            <TextBlock Text="·" FontSize="12" Opacity="0.5" />
-                                                            <TextBlock Text="{Binding OriginDisplay}"
-                                                                       FontSize="12"
-                                                                       Opacity="0.8" />
-                                                        </StackPanel>
-                                                    </StackPanel>
-                                                    <StackPanel Grid.Row="0"
-                                                                Grid.Column="1"
-                                                                Spacing="2"
-                                                                HorizontalAlignment="Right"
-                                                                VerticalAlignment="Center">
-                                                        <TextBlock Text="{Binding Price.Amount, StringFormat='{}{0:0.00}'}"
-                                                                   FontWeight="Bold"
-                                                                   HorizontalAlignment="Right" />
-                                                        <TextBlock Text="{Binding IsAvailable, StringFormat='Available: {0}'}"
-                                                                   FontSize="12"
-                                                                   HorizontalAlignment="Right" />
-                                                        <TextBlock Text="{Binding AvailabilityWindow}"
-                                                                   FontSize="11"
-                                                                   HorizontalAlignment="Right" />
-                                                    </StackPanel>
-                                                    <StackPanel Grid.Column="2"
-                                                                Orientation="Horizontal"
-                                                                Spacing="4"
-                                                                VerticalAlignment="Center">
-                                                        <Button Content="Details"
-                                                                Click="SelectMenuItem_Click" />
-                                                        <Button Content="Add"
-                                                                Click="AddMenuItem_Click" />
-                                                    </StackPanel>
+                                           Opacity="0.7"
+                                           VerticalAlignment="Center"
+                                           Margin="4,0,8,0" />
+                                <Button Classes="exportBtn" Margin="0,0,6,0" Command="{Binding ExportMenuCsvCommand}">
+                                    <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                        <TextBlock Text="Menu" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                        <Border Background="#E8F5E9" CornerRadius="4" Padding="5,2">
+                                            <TextBlock Text="CSV" FontSize="11" FontWeight="Bold" Foreground="#2E7D32" />
+                                        </Border>
+                                    </StackPanel>
+                                </Button>
+                                <Button Classes="exportBtn" Margin="0,0,6,0" Command="{Binding ExportMenuJsonCommand}">
+                                    <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                        <TextBlock Text="Menu" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                        <Border Background="#FFF3E0" CornerRadius="4" Padding="5,2">
+                                            <TextBlock Text="JSON" FontSize="11" FontWeight="Bold" Foreground="#B45309" />
+                                        </Border>
+                                    </StackPanel>
+                                </Button>
+                                <Button Classes="exportBtn" Margin="0,0,6,0" Command="{Binding ExportOrdersCsvCommand}">
+                                    <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                        <TextBlock Text="Orders" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                        <Border Background="#E8F5E9" CornerRadius="4" Padding="5,2">
+                                            <TextBlock Text="CSV" FontSize="11" FontWeight="Bold" Foreground="#2E7D32" />
+                                        </Border>
+                                    </StackPanel>
+                                </Button>
+                                <Button Classes="exportBtn" Margin="0,0,6,0" Command="{Binding ExportOrdersJsonCommand}">
+                                    <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                        <TextBlock Text="Orders" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                        <Border Background="#FFF3E0" CornerRadius="4" Padding="5,2">
+                                            <TextBlock Text="JSON" FontSize="11" FontWeight="Bold" Foreground="#B45309" />
+                                        </Border>
+                                    </StackPanel>
+                                </Button>
+                                <Button Classes="exportBtn" Margin="0,0,8,0" Command="{Binding ExportInventoryJsonCommand}">
+                                    <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                        <TextBlock Text="Inventory" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                        <Border Background="#FFF3E0" CornerRadius="4" Padding="5,2">
+                                            <TextBlock Text="JSON" FontSize="11" FontWeight="Bold" Foreground="#B45309" />
+                                        </Border>
+                                    </StackPanel>
+                                </Button>
+                                <Button Classes="primary"
+                                        CornerRadius="8"
+                                        Padding="14,8"
+                                        Command="{Binding CompleteOrderCommand}">
+                                    <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                        <TextBlock Text="End of Day" FontWeight="Bold" Foreground="#FFFFFF" VerticalAlignment="Center" />
+                                        <Border Background="#8D6E63" CornerRadius="4" Padding="5,2">
+                                            <TextBlock Text="TXT" FontSize="11" FontWeight="Bold" Foreground="#FFFFFF" />
+                                        </Border>
+                                    </StackPanel>
+                                </Button>
+                            </WrapPanel>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+
+                <!-- 4 Summary Cards -->
+                <Grid Grid.Row="1" ColumnDefinitions="*,*,*,*" ColumnSpacing="12">
+                    <Border Grid.Column="0" Classes="surface" Padding="14">
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Today's takings" FontSize="13" Opacity="0.8" />
+                            <TextBlock Text="{Binding TodaysTakingsDisplay}" FontSize="20" FontWeight="Bold" />
+                        </StackPanel>
+                    </Border>
+                    <Border Grid.Column="1" Classes="surface" Padding="14">
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Completed orders" FontSize="13" Opacity="0.8" />
+                            <TextBlock Text="{Binding TodaysOrderCount}" FontSize="20" FontWeight="Bold" />
+                        </StackPanel>
+                    </Border>
+                    <Border Grid.Column="2" Classes="surface" Padding="14">
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Best seller" FontSize="13" Opacity="0.8" />
+                            <TextBlock Text="{Binding ReportsBestSeller}" FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Border>
+                    <Border Grid.Column="3" Classes="surface" Padding="14">
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Busiest hour" FontSize="13" Opacity="0.8" />
+                            <TextBlock Text="{Binding ReportsBusiestHour}" FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- Structured Charts, Breakdowns & Expandable Orders Table -->
+                <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+                    <StackPanel Spacing="16">
+                        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="14">
+                            <!-- Revenue by Hour Bar Chart -->
+                            <Border Grid.Column="0" Classes="surface" Padding="14">
+                                <StackPanel Spacing="10">
+                                    <TextBlock Text="Revenue by hour" FontSize="16" FontWeight="Bold" />
+                                    <TextBlock Text="No sales yet today." IsVisible="{Binding !HasTodayOrders}" Opacity="0.7" />
+                                    <ItemsControl ItemsSource="{Binding HourlyRevenueBars}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate x:DataType="vm:HourlyRevenueBar">
+                                                <Grid ColumnDefinitions="54,*,Auto" ColumnSpacing="8" Margin="0,3">
+                                                    <TextBlock Grid.Column="0" Text="{Binding HourLabel}" FontSize="13" VerticalAlignment="Center" />
+                                                    <Border Grid.Column="1"
+                                                            Height="14"
+                                                            Width="{Binding BarWidth}"
+                                                            HorizontalAlignment="Left"
+                                                            CornerRadius="4"
+                                                            Background="#6F4E37"
+                                                            VerticalAlignment="Center" />
+                                                    <TextBlock Grid.Column="2"
+                                                               Text="{Binding Revenue, StringFormat='{}{0:0.00}'}"
+                                                               FontSize="13"
+                                                               FontWeight="SemiBold"
+                                                               VerticalAlignment="Center" />
                                                 </Grid>
-                                            </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Payment Method Breakdown -->
+                            <Border Grid.Column="1" Classes="surface" Padding="14">
+                                <StackPanel Spacing="10">
+                                    <TextBlock Text="Payment methods" FontSize="16" FontWeight="Bold" />
+                                    <TextBlock Text="No sales yet today." IsVisible="{Binding !HasTodayOrders}" Opacity="0.7" />
+                                    <ItemsControl ItemsSource="{Binding PaymentBreakdownRows}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate x:DataType="vm:PaymentBreakdownRow">
+                                                <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10" Margin="0,4">
+                                                    <TextBlock Grid.Column="0" Text="{Binding MethodName}" FontWeight="SemiBold" />
+                                                    <TextBlock Grid.Column="1" Text="{Binding OrderCount, StringFormat='{}{0} orders'}" FontSize="13" Opacity="0.75" />
+                                                    <TextBlock Grid.Column="2" Text="{Binding TotalAmount, StringFormat='{}{0:0.00}'}" FontWeight="Bold" />
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Top Items -->
+                            <Border Grid.Column="2" Classes="surface" Padding="14">
+                                <StackPanel Spacing="10">
+                                    <TextBlock Text="Top items" FontSize="16" FontWeight="Bold" />
+                                    <TextBlock Text="No sales yet today." IsVisible="{Binding !HasTodayOrders}" Opacity="0.7" />
+                                    <ItemsControl ItemsSource="{Binding TopReportItems}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate x:DataType="vm:TopReportItemRow">
+                                                <Grid ColumnDefinitions="24,*,Auto,Auto" ColumnSpacing="6" Margin="0,4">
+                                                    <TextBlock Grid.Column="0" Text="{Binding Rank, StringFormat='#{0}'}" FontWeight="Bold" Opacity="0.7" />
+                                                    <TextBlock Grid.Column="1" Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                                    <TextBlock Grid.Column="2" Text="{Binding UnitsSold, StringFormat='{}{0}x'}" FontSize="13" Opacity="0.8" />
+                                                    <TextBlock Grid.Column="3" Text="{Binding Revenue, StringFormat='{}{0:0.00}'}" FontWeight="Bold" />
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+
+                        <!-- Expandable Today's Orders Table -->
+                        <Border Classes="surface" Padding="14">
+                            <StackPanel Spacing="8">
+                                <TextBlock Text="Today's orders" FontSize="16" FontWeight="Bold" />
+                                <TextBlock Text="No completed orders for today yet." IsVisible="{Binding !HasTodayOrders}" Opacity="0.7" />
+                                <ItemsControl ItemsSource="{Binding ReportOrderRows}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:ReportOrderRow">
+                                            <Expander Margin="0,2" Padding="4">
+                                                <Expander.Header>
+                                                    <Grid ColumnDefinitions="70,110,130,*" ColumnSpacing="12">
+                                                        <TextBlock Grid.Column="0" Text="{Binding OrderTime}" FontWeight="Bold" />
+                                                        <TextBlock Grid.Column="1" Text="{Binding ServiceMode}" />
+                                                        <TextBlock Grid.Column="2" Text="{Binding PaymentMethod}" />
+                                                        <TextBlock Grid.Column="3"
+                                                                   FontWeight="Bold"
+                                                                   HorizontalAlignment="Right">
+                                                            <TextBlock.Text>
+                                                                <MultiBinding StringFormat="{}{0:0.00} {1}">
+                                                                    <Binding Path="Total" />
+                                                                    <Binding Path="Currency" />
+                                                                </MultiBinding>
+                                                            </TextBlock.Text>
+                                                        </TextBlock>
+                                                    </Grid>
+                                                </Expander.Header>
+                                                <ItemsControl ItemsSource="{Binding LinesSummary}" Margin="16,4,0,4">
+                                                    <ItemsControl.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <TextBlock Text="{Binding}" FontSize="13" Margin="0,2" />
+                                                        </DataTemplate>
+                                                    </ItemsControl.ItemTemplate>
+                                                </ItemsControl>
+                                            </Expander>
                                         </DataTemplate>
                                     </ItemsControl.ItemTemplate>
                                 </ItemsControl>
                             </StackPanel>
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
-            </ScrollViewer>
-
-        </Grid>
-
-        <Border Grid.Row="1"
-                Grid.Column="1"
-                IsVisible="{Binding IsOrderPage}"
-                Padding="16"
-                BorderThickness="1"
-                CornerRadius="8"
-                BorderBrush="#D8BFA9"
-                Background="#FFFCF8">
-            <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,*,Auto,Auto,Auto,Auto"
-                  RowSpacing="8">
-                <StackPanel Grid.Row="0" Spacing="8">
-                    <StackPanel Spacing="2">
-                        <TextBlock Text="{Binding Selected.DisplayName}"
-                                   FontSize="21"
-                                   FontWeight="Bold" />
-                        <StackPanel Orientation="Horizontal" Spacing="6">
-                            <TextBlock Text="{Binding DetailsCategory}"
-                                       FontSize="13"
-                                       Opacity="0.75" />
-                            <TextBlock Text="·" FontSize="13" Opacity="0.5" />
-                            <TextBlock Text="{Binding DetailsOrigin}"
-                                       FontSize="13"
-                                       FontWeight="SemiBold"
-                                       Opacity="0.75" />
-                        </StackPanel>
+                        </Border>
                     </StackPanel>
-                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto,Auto" ColumnSpacing="8" RowSpacing="8">
-                        <Border Grid.Row="0" Grid.Column="0" Padding="8" CornerRadius="6" Background="#F3E2D3">
-                            <StackPanel Spacing="2">
-                                <TextBlock Text="PRICE" FontSize="10" FontWeight="Bold" />
-                                <TextBlock Text="{Binding DetailsPrice}" FontSize="17" FontWeight="Bold" />
-                            </StackPanel>
-                        </Border>
-                        <Border Grid.Row="0" Grid.Column="1" Padding="8" CornerRadius="6" Background="#F3E2D3">
-                            <StackPanel Spacing="2">
-                                <TextBlock Text="AVAILABILITY" FontSize="10" FontWeight="Bold" />
-                                <TextBlock Text="{Binding DetailsAvailability}" FontWeight="SemiBold" />
-                            </StackPanel>
-                        </Border>
-                        <Border Grid.Row="1" Grid.ColumnSpan="2" Padding="8" CornerRadius="6" Background="#F8EEE4">
-                            <StackPanel Spacing="2">
-                                <TextBlock Text="INGREDIENTS" FontSize="10" FontWeight="Bold" />
-                                <TextBlock Text="{Binding DetailsIngredients}" TextWrapping="Wrap" />
-                            </StackPanel>
-                        </Border>
-                        <Border Grid.Row="2" Grid.ColumnSpan="2" Padding="8" CornerRadius="6" Background="#F8EEE4">
-                            <StackPanel Spacing="2">
-                                <TextBlock Text="ALLERGENS" FontSize="10" FontWeight="Bold" />
-                                <TextBlock Text="{Binding DetailsAllergens}" TextWrapping="Wrap" />
-                            </StackPanel>
-                        </Border>
-                        <Border Grid.Row="3" Grid.ColumnSpan="2" Padding="8" CornerRadius="6" Background="#FFF1D6">
-                            <StackPanel Spacing="2">
-                                <TextBlock Text="INVENTORY" FontSize="10" FontWeight="Bold" />
-                                <TextBlock Text="{Binding DetailsStockStatus}" FontWeight="SemiBold" />
-                            </StackPanel>
-                        </Border>
-                    </Grid>
-                    <Expander Header="More item details">
-                        <TextBlock Text="{Binding DetailsMore}"
-                                   Margin="6"
-                                   TextWrapping="Wrap"
-                                   FontSize="12" />
-                    </Expander>
+                </ScrollViewer>
 
-                    <!-- Item Customization Options (Milk, Syrup, Sugar, Bread) -->
-                    <Border IsVisible="{Binding CanCustomizeSelected}"
-                            Padding="8"
-                            CornerRadius="6"
-                            Background="#F0E5D8"
-                            BorderBrush="#D8BFA9"
-                            BorderThickness="1">
-                        <StackPanel Spacing="6">
-                            <TextBlock Text="Item Customizations" FontWeight="Bold" FontSize="12" />
-                            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="8" RowSpacing="6">
-                                <StackPanel Grid.Row="0" Grid.Column="0" Spacing="2" IsVisible="{Binding CanCustomizeMilk}">
-                                    <TextBlock Text="Milk" FontSize="11" />
-                                    <ComboBox ItemsSource="{Binding AvailableMilkOptions}"
-                                              SelectedItem="{Binding SelectedMilkOption, Mode=TwoWay}"
-                                              HorizontalAlignment="Stretch" />
-                                </StackPanel>
-                                <StackPanel Grid.Row="0" Grid.Column="1" Spacing="2" IsVisible="{Binding CanCustomizeSyrup}">
-                                    <TextBlock Text="Syrup" FontSize="11" />
-                                    <ComboBox ItemsSource="{Binding AvailableSyrupOptions}"
-                                              SelectedItem="{Binding SelectedSyrupOption, Mode=TwoWay}"
-                                              HorizontalAlignment="Stretch" />
-                                </StackPanel>
-                                <StackPanel Grid.Row="1" Grid.Column="0" Spacing="2" IsVisible="{Binding CanCustomizeSugar}">
-                                    <TextBlock Text="Sugar" FontSize="11" />
-                                    <ComboBox ItemsSource="{Binding AvailableSugarOptions}"
-                                              SelectedItem="{Binding SelectedSugarOption, Mode=TwoWay}"
-                                              HorizontalAlignment="Stretch" />
-                                </StackPanel>
-                                <StackPanel Grid.Row="1" Grid.Column="1" Spacing="2" IsVisible="{Binding CanCustomizeBread}">
-                                    <TextBlock Text="Bread" FontSize="11" />
-                                    <ComboBox ItemsSource="{Binding AvailableBreadOptions}"
-                                              SelectedItem="{Binding SelectedBreadOption, Mode=TwoWay}"
-                                              HorizontalAlignment="Stretch" />
-                                </StackPanel>
-                            </Grid>
-                        </StackPanel>
-                    </Border>
-
-                    <Button Content="Add selected item to order"
-                            HorizontalAlignment="Left"
-                            Command="{Binding AddToOrderCommand}"
-                            CommandParameter="{Binding Selected}" />
-                </StackPanel>
-
-                <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8">
-                    <TextBox Width="90"
-                             PlaceholderText="Discount %"
-                             Text="{Binding DiscountInput, Mode=TwoWay}" />
-                    <Button Content="Apply discount"
-                            Command="{Binding ApplyDiscountCommand}" />
-                    <TextBlock Text="{Binding AppliedDiscountPercent, StringFormat='{}{0:0.#}% off'}"
-                               VerticalAlignment="Center" />
-                </StackPanel>
-
-                <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="8">
-                    <TextBlock Text="Preview conversion"
-                               VerticalAlignment="Center" />
-                    <ComboBox Width="90"
-                              ItemsSource="{Binding SupportedCurrencies}"
-                              SelectedItem="{Binding TargetCurrency, Mode=TwoWay}" />
-                    <Button Content="Convert total"
-                            Command="{Binding ConvertOrderCommand}" />
-                    <TextBlock Text="{Binding ConvertedOrderDisplay}"
-                               VerticalAlignment="Center" />
-                </StackPanel>
-
-                <StackPanel Grid.Row="3"
-                            Orientation="Horizontal"
-                            Spacing="8">
-                    <TextBlock Text="Order type"
-                               VerticalAlignment="Center" />
-                    <ComboBox Width="130"
-                              ItemsSource="{Binding ServiceModes}"
-                              SelectedItem="{Binding SelectedServiceMode, Mode=TwoWay}" />
-                    <TextBlock Text="Payment"
-                               VerticalAlignment="Center" />
-                    <ComboBox Width="145"
-                              ItemsSource="{Binding PaymentMethods}"
-                              SelectedItem="{Binding SelectedPaymentMethod, Mode=TwoWay}" />
-                </StackPanel>
-
-                <StackPanel Grid.Row="4" Orientation="Horizontal" Spacing="8">
-                    <TextBlock Text="Current order"
-                               FontSize="16"
-                               FontWeight="Bold"
-                               VerticalAlignment="Center" />
-                    <Button Content="Remove line"
-                            Command="{Binding RemoveOrderLineCommand}" />
-                    <Button Content="Remove one"
-                            Command="{Binding RemoveOneOrderItemCommand}" />
-                </StackPanel>
-
-                <ListBox Grid.Row="5"
-                         ItemsSource="{Binding OrderLines}"
-                         SelectedItem="{Binding SelectedOrderLine, Mode=TwoWay}">
-                    <ListBox.ItemTemplate>
-                        <DataTemplate x:DataType="m:OrderLine">
-                            <StackPanel Spacing="2" Margin="4">
-                                <StackPanel Orientation="Horizontal" Spacing="8">
-                                    <TextBlock Text="{Binding Quantity, StringFormat='{}{0}x'}" FontWeight="Bold" />
-                                    <TextBlock Text="{Binding Item.DisplayName}" FontWeight="SemiBold" />
-                                </StackPanel>
-                                <TextBlock Text="{Binding CustomizationSummary}"
-                                           FontSize="11"
-                                           Opacity="0.75"
-                                           IsVisible="{Binding CustomizationSummary.Length}" />
-                            </StackPanel>
-                        </DataTemplate>
-                    </ListBox.ItemTemplate>
-                </ListBox>
-
-                <StackPanel Grid.Row="6"
-                            Orientation="Horizontal"
-                            HorizontalAlignment="Right"
-                            Spacing="8">
-                    <TextBlock Text="{Binding OrderCurrency}"
-                               VerticalAlignment="Center" />
-                    <TextBlock Text="{Binding OrderTotal, StringFormat='{}{0:0.00}'}"
-                               FontSize="20"
-                               FontWeight="Bold" />
-                </StackPanel>
-
-                <TextBlock Grid.Row="7"
-                           Text="{Binding OrderVatTotal, StringFormat='VAT included: {0:0.00}'}"
-                           HorizontalAlignment="Right"
-                           FontWeight="SemiBold" />
-
-                <Border Grid.Row="8"
+                <Border Grid.Row="3"
+                        IsVisible="{Binding HasOperationMessage}"
                         Padding="10"
-                        BorderThickness="1"
-                        CornerRadius="6">
-                    <StackPanel Spacing="5">
-                        <TextBlock Text="Receipt preview" FontWeight="Bold" />
-                        <ScrollViewer MaxHeight="130">
-                            <TextBlock Text="{Binding ReceiptPreview}"
-                                       FontFamily="monospace"
-                                       FontSize="12" />
-                        </ScrollViewer>
-                    </StackPanel>
+                        CornerRadius="6"
+                        Classes.alertWarning="{Binding IsWarningMessage}"
+                        Classes.alertInfo="{Binding !IsWarningMessage}">
+                    <TextBlock Text="{Binding OperationMessage}" TextWrapping="Wrap" FontSize="13" />
                 </Border>
-
-                <StackPanel Grid.Row="9" Spacing="5">
-                    <StackPanel Orientation="Horizontal" Spacing="8">
-                        <TextBlock Text="Pay in"
-                                   VerticalAlignment="Center"
-                                   FontWeight="SemiBold" />
-                        <ComboBox Width="110"
-                                  ItemsSource="{Binding SupportedCurrencies}"
-                                  SelectedItem="{Binding PaymentCurrency, Mode=TwoWay}" />
-                        <Button Content="Checkout &amp; take payment"
-                                Command="{Binding CheckoutCommand}" />
-                    </StackPanel>
-                    <Button Content="End of day — save &amp; export"
-                            Command="{Binding CompleteOrderCommand}" />
-                    <TextBlock Text="{Binding OperationMessage}"
-                               TextWrapping="Wrap"
-                               FontSize="12" />
-                </StackPanel>
             </Grid>
         </Border>
 
         <TextBlock Grid.Row="2"
                    Grid.ColumnSpan="2"
                    IsVisible="{Binding IsOrderPage}"
-                   Text="{Binding Count, StringFormat='{}{0} menu items showing'}"
+                   Text="{Binding OrderFooterStatus}"
+                   FontSize="13"
+                   Opacity="0.8"
                    HorizontalAlignment="Right" />
     </Grid>
 </Window>
