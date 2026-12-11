@@ -104,8 +104,8 @@ public class MenuReportsTests
     {
         var none = new List<Order>();
 
-        Assert.Equal(0, MenuReports.BestSellerPerCategory(none).Count);
-        Assert.Equal(0, MenuReports.RevenueByHour(none).Count);
+        Assert.Empty(MenuReports.BestSellerPerCategory(none));
+        Assert.Empty(MenuReports.RevenueByHour(none));
         Assert.Equal(Menu.Length, MenuReports.NeverOrdered(Menu, none).Count);
     }
 

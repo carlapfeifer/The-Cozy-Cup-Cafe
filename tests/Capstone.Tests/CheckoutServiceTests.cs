@@ -39,7 +39,7 @@ public class CheckoutServiceTests
             history);
         var order = CreateOrder();
 
-        var result = await checkout.CheckoutAsync(order, "EUR");
+        var result = await checkout.CheckoutAsync(order, "EUR", TestContext.Current.CancellationToken);
 
         Assert.True(result.IsApproved);
         Assert.Equal(new Money(2.40m, "EUR"), result.PaymentAmount);
@@ -56,7 +56,7 @@ public class CheckoutServiceTests
             new FakePaymentProcessor(approve: false),
             history);
 
-        var result = await checkout.CheckoutAsync(CreateOrder(), "EUR");
+        var result = await checkout.CheckoutAsync(CreateOrder(), "EUR", TestContext.Current.CancellationToken);
 
         Assert.False(result.IsApproved);
         Assert.Empty(history.Orders);
@@ -71,7 +71,7 @@ public class CheckoutServiceTests
             new CompletedOrderHistory());
 
         await Assert.ThrowsAsync<InvalidOperationException>(
-            () => checkout.CheckoutAsync(new Order(), "EUR"));
+            () => checkout.CheckoutAsync(new Order(), "EUR", TestContext.Current.CancellationToken));
     }
 
     [Fact]
@@ -84,10 +84,10 @@ public class CheckoutServiceTests
             history);
         var order = CreateOrder();
 
-        await checkout.CheckoutAsync(order, "EUR");
+        await checkout.CheckoutAsync(order, "EUR", TestContext.Current.CancellationToken);
 
         await Assert.ThrowsAsync<InvalidOperationException>(
-            () => checkout.CheckoutAsync(order, "EUR"));
+            () => checkout.CheckoutAsync(order, "EUR", TestContext.Current.CancellationToken));
 
         Assert.Single(history.Orders);
     }

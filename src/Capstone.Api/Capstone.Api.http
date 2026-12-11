@@ -29,7 +29,7 @@ X-Api-Key: {{key}}
   "kind": "drink",
   "id": "cof-test-1",
   "displayName": "Test Latte",
-  "category": { "id": "cof", "name": "Coffee", "vatPercent": 11 },
+  "category": { "id": "cof", "name": "Coffee", "vatPercent": 11,"icon":"coffee", "displayColor": "#6F4E37" },
   "price": { "amount": 14.5, "currency": "RON" },
   "size": "Medium"
 }

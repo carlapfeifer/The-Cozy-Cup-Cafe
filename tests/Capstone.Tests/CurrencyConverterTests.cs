@@ -23,7 +23,7 @@ public class CurrencyConverterTests
     {
         var converter = new CurrencyConverter(new FakeRates(0.2m));
 
-        var result = await converter.ConvertAsync(new Money(10m, "RON"), "EUR");
+        var result = await converter.ConvertAsync(new Money(10m, "RON"), "EUR", TestContext.Current.CancellationToken);
 
         Assert.Equal(new Money(2.00m, "EUR"), result);
     }
@@ -33,7 +33,7 @@ public class CurrencyConverterTests
     {
         var converter = new CurrencyConverter(new FakeRates(0.5m));
 
-        var result = await converter.ConvertAsync(new Money(1.05m, "RON"), "EUR"); // 0.525
+        var result = await converter.ConvertAsync(new Money(1.05m, "RON"), "EUR", TestContext.Current.CancellationToken); // 0.525
 
         Assert.Equal(0.53m, result.Amount);
     }
@@ -44,7 +44,7 @@ public class CurrencyConverterTests
         var rates = new FakeRates(0.2m);
         var converter = new CurrencyConverter(rates);
 
-        var result = await converter.ConvertAsync(new Money(10m, "RON"), "ron");
+        var result = await converter.ConvertAsync(new Money(10m, "RON"), "ron", TestContext.Current.CancellationToken);
 
         Assert.Equal(10m, result.Amount);
         Assert.Equal(0, rates.Calls);
@@ -57,7 +57,7 @@ public class CurrencyConverterTests
     {
         var converter = new CurrencyConverter(new FakeRates(rate));
 
-        await Assert.ThrowsAsync<InvalidOperationException>(() => converter.ConvertAsync(new Money(10m, "RON"), "EUR"));
+        await Assert.ThrowsAsync<InvalidOperationException>(() => converter.ConvertAsync(new Money(10m, "RON"), "EUR", TestContext.Current.CancellationToken));
     }
 
     [Fact]
@@ -65,7 +65,7 @@ public class CurrencyConverterTests
     {
         var converter = new CurrencyConverter(new FakeRates(0.2m));
 
-        await Assert.ThrowsAsync<ArgumentException>(() => converter.ConvertAsync(new Money(10m, "RON"), "  "));
+        await Assert.ThrowsAsync<ArgumentException>(() => converter.ConvertAsync(new Money(10m, "RON"), "  ", TestContext.Current.CancellationToken));
     }
 
     [Fact]
@@ -76,7 +76,7 @@ public class CurrencyConverterTests
         order.ApplyDiscount(10); // 18.00
         var converter = new CurrencyConverter(new FakeRates(0.2m));
 
-        var result = await converter.ConvertTotalAsync(order, "EUR");
+        var result = await converter.ConvertTotalAsync(order, "EUR", TestContext.Current.CancellationToken);
 
         Assert.Equal(new Money(3.60m, "EUR"), result);
     }
@@ -88,7 +88,7 @@ public class CurrencyConverterTests
         order.Add(new Drink("d1", "Latte", new Category("cof", "Coffee"), new Money(10m, "RON")), 1);
         var converter = new CurrencyConverter(new FakeRates(0.2m));
 
-        await converter.ConvertTotalAsync(order, "EUR");
+        await converter.ConvertTotalAsync(order, "EUR", TestContext.Current.CancellationToken);
 
         Assert.Equal("RON", order.Currency);
         Assert.Equal(10.00m, order.Total);
@@ -106,7 +106,7 @@ public class CurrencyConverterTests
             new Food("f1", "Croissant", new Category("pas", "Pastries"), new Money(8m, "RON"))
         };
 
-        var prices = await converter.ConvertMenuPricesAsync(items, "EUR");
+        var prices = await converter.ConvertMenuPricesAsync(items, "EUR", TestContext.Current.CancellationToken);
 
         Assert.Equal(1, rates.Calls);
         Assert.Equal(("RON", "EUR"), Assert.Single(rates.Requests));
@@ -124,7 +124,8 @@ public class CurrencyConverterTests
 
         var result = await converter.ConvertAsync(
             new Money(12.50m, "RON"),
-            "RON");
+            "RON",
+            TestContext.Current.CancellationToken);
 
         Assert.Equal(12.50m, result.Amount);
         Assert.Equal("RON", result.Currency);
@@ -137,7 +138,8 @@ public class CurrencyConverterTests
 
         var result = await converter.ConvertAsync(
             new Money(10m, "RON"),
-            "EUR");
+            "EUR",
+            TestContext.Current.CancellationToken);
 
         Assert.Equal(new Money(2m, "EUR"), result);
     }
@@ -149,7 +151,8 @@ public class CurrencyConverterTests
 
         var result = await converter.ConvertAsync(
             new Money(10m, "RON"),
-            "USD");
+            "USD",
+            TestContext.Current.CancellationToken);
 
         Assert.Equal(new Money(2.20m, "USD"), result);
     }
@@ -161,7 +164,8 @@ public class CurrencyConverterTests
 
         var result = await converter.ConvertAsync(
             new Money(1.055m, "RON"),
-            "EUR");
+            "EUR",
+            TestContext.Current.CancellationToken);
 
         Assert.Equal(0.21m, result.Amount);
     }
@@ -176,7 +180,8 @@ public class CurrencyConverterTests
 
         await Assert.ThrowsAsync<ArgumentException>(() => converter.ConvertAsync(
             new Money(10m, "RON"),
-            currency));
+            currency,
+            TestContext.Current.CancellationToken));
     }
 
     [Theory]
@@ -218,7 +223,7 @@ public class CurrencyConverterTests
 
         var converted = await new CurrencyConverter(
                 new FakeRates(0.20m))
-            .ConvertTotalAsync(order, "EUR");
+            .ConvertTotalAsync(order, "EUR", TestContext.Current.CancellationToken);
 
         Assert.Equal("RON", order.Currency);
         Assert.Equal("EUR", converted.Currency);

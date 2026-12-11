@@ -29,7 +29,7 @@ public class FrankfurterRateProviderTests
     {
         var provider = ProviderFor(new StubHandler(HttpStatusCode.OK, RonToEur));
 
-        var rate = await provider.GetRateAsync("RON", "EUR");
+        var rate = await provider.GetRateAsync("RON", "EUR", TestContext.Current.CancellationToken);
 
         Assert.Equal(0.2m, rate);
     }
@@ -39,7 +39,7 @@ public class FrankfurterRateProviderTests
     {
         var handler = new StubHandler(HttpStatusCode.OK, RonToEur);
 
-        await ProviderFor(handler).GetRateAsync("ron", "eur");
+        await ProviderFor(handler).GetRateAsync("ron", "eur", TestContext.Current.CancellationToken);
 
         Assert.Contains("base=RON", handler.LastRequest!.Query);
         Assert.Contains("symbols=EUR", handler.LastRequest!.Query);
@@ -50,7 +50,7 @@ public class FrankfurterRateProviderTests
     {
         var provider = ProviderFor(new StubHandler(HttpStatusCode.InternalServerError, ""));
 
-        await Assert.ThrowsAsync<HttpRequestException>(() => provider.GetRateAsync("RON", "EUR"));
+        await Assert.ThrowsAsync<HttpRequestException>(() => provider.GetRateAsync("RON", "EUR", TestContext.Current.CancellationToken));
     }
 
     [Fact]
@@ -58,7 +58,7 @@ public class FrankfurterRateProviderTests
     {
         var provider = ProviderFor(new StubHandler(HttpStatusCode.OK, """{"base":"RON","rates":{}}"""));
 
-        await Assert.ThrowsAsync<InvalidOperationException>(() => provider.GetRateAsync("RON", "EUR"));
+        await Assert.ThrowsAsync<InvalidOperationException>(() => provider.GetRateAsync("RON", "EUR", TestContext.Current.CancellationToken));
     }
 
     [Fact]
@@ -66,7 +66,7 @@ public class FrankfurterRateProviderTests
     {
         var handler = new StubHandler(HttpStatusCode.OK, RonToEur);
 
-        var rate = await ProviderFor(handler).GetRateAsync("RON", "RON");
+        var rate = await ProviderFor(handler).GetRateAsync("RON", "RON", TestContext.Current.CancellationToken);
 
         Assert.Equal(1m, rate);
         Assert.Null(handler.LastRequest);
@@ -78,9 +78,9 @@ public class FrankfurterRateProviderTests
         var handler = new StubHandler(HttpStatusCode.OK, RonToEur);
         var provider = ProviderFor(handler);
 
-        var first = await provider.GetRateAsync("RON", "EUR");
+        var first = await provider.GetRateAsync("RON", "EUR", TestContext.Current.CancellationToken);
         var firstRequest = handler.LastRequest;
-        var second = await provider.GetRateAsync("ron", "eur");
+        var second = await provider.GetRateAsync("ron", "eur", TestContext.Current.CancellationToken);
 
         Assert.Equal(first, second);
         Assert.Equal(firstRequest, handler.LastRequest);

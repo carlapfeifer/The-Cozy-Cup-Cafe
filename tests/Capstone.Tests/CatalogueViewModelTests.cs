@@ -1685,7 +1685,7 @@ public class CatalogueViewModelTests
 
             viewModel.AddItemToOrder(latte);
             viewModel.PaymentCurrency = "EUR";
-            await Task.Delay(50);
+            await Task.Delay(50, TestContext.Current.CancellationToken);
 
             Assert.Contains("TOTAL: 20.00 RON", viewModel.ReceiptPreview);
             Assert.Contains("TOTAL (EUR): 4.00 EUR", viewModel.ReceiptPreview);
@@ -1813,7 +1813,7 @@ public class CatalogueViewModelTests
             yOrder1.Add(flatWhite, 3);
             yOrder1.Add(latte, 1);
             history.Record(yOrder1);
-            await CompletedOrderHistoryFile.SaveAsync(history, ordersPath);
+            await CompletedOrderHistoryFile.SaveAsync(history, ordersPath, TestContext.Current.CancellationToken);
 
             // Today Mocha is sold out / unavailable
             ((Capstone.Core.CafeStore)store).SetAvailability(mocha.Id, false);
