@@ -117,6 +117,7 @@ public sealed class CatalogueViewModel : ICatalogueViewModel
     private readonly Dictionary<string, int> _todayHistoryOrderCounts = new(StringComparer.Ordinal);
     private readonly Dictionary<string, int> _yesterdayOrderCounts = new(StringComparer.Ordinal);
     private readonly object _quickPicksSync = new();
+    private readonly SemaphoreSlim _reportsRefreshLock = new(1, 1);
     private string _discountInput = "0";
     private string _targetCurrency = "EUR";
     private string _paymentCurrency = "RON";
@@ -2307,8 +2308,16 @@ public sealed class CatalogueViewModel : ICatalogueViewModel
 
     public async Task RefreshReportsAsync()
     {
-        var history = await CompletedOrderHistoryFile.LoadAsync(_completedOrdersPath, 10000);
-        UpdateReportsFromHistory(history);
+        await _reportsRefreshLock.WaitAsync();
+        try
+        {
+            var history = await CompletedOrderHistoryFile.LoadAsync(_completedOrdersPath, 10000);
+            UpdateReportsFromHistory(history);
+        }
+        finally
+        {
+            _reportsRefreshLock.Release();
+        }
     }
 
     private async Task ExportMenuCsvAsync()
