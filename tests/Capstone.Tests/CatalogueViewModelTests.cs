@@ -1685,7 +1685,8 @@ public class CatalogueViewModelTests
 
             viewModel.AddItemToOrder(latte);
             viewModel.PaymentCurrency = "EUR";
-            await Task.Delay(50, TestContext.Current.CancellationToken);
+            for (var i = 0; i < 40 && !viewModel.ReceiptPreview.Contains("TOTAL (EUR): 4.00 EUR"); i++)
+                await Task.Delay(50, TestContext.Current.CancellationToken);
 
             Assert.Contains("TOTAL: 20.00 RON", viewModel.ReceiptPreview);
             Assert.Contains("TOTAL (EUR): 4.00 EUR", viewModel.ReceiptPreview);
