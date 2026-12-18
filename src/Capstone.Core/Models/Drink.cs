@@ -1,9 +1,11 @@
 using SharpQuest.Contracts;
+using Capstone.Core.Reflection;
 
 namespace Capstone.Core.Models;
 
 public sealed class Drink : MenuItem
 {
+    [Show("Size", Order = 5)]
     public Size Size { get; }
     public bool IsHot { get; }
     public int? VolumeMl { get; }

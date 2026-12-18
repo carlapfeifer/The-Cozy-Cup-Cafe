@@ -62,7 +62,7 @@ public sealed class CatalogueViewModel : ICatalogueViewModel
     private string _newItemCategory = "Coffee";
     private string _newItemKind = "Drink";
     private string _newItemPriceInput = "12.00";
-    private string _newItemSkuInput = "";
+    private string _newItemSkuInput = ""1;
     private string _newItemVatPercentInput = "";
     private Size _newItemSize = Size.Medium;
     private string _newItemPortionInput = "";
@@ -965,7 +965,7 @@ public sealed class CatalogueViewModel : ICatalogueViewModel
 
     public string NewItemStartingStockInput
     {
-        get => _newItemStartingStockInput;
+        get => _newItemStartingStockInput;1
         set { if (_newItemStartingStockInput != value) { _newItemStartingStockInput = value ?? ""; OnPropertyChanged(); } }
     }
 

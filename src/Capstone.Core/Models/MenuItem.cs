@@ -1,17 +1,25 @@
 using SharpQuest.Contracts;
+using Capstone.Core.Reflection;
 
 namespace Capstone.Core.Models;
 
 public abstract class MenuItem : IItem, IPriced
 {
     public string Id { get; }
-    public string DisplayName { get; }
-    public Category Category { get; }
 
+    [Show("Name", Order = 1)]
+    public string DisplayName { get; }
+
+    [Show("Category", Order = 2)]
+    public Category Category { get; }
+    
+    [Show("Price", Order = 3)]
     public Money Price { get; }
 
-    //public Size? Size { get; }            
+          
     public Allergen Allergens { get; }
+
+    [Show("Available?", Order = 4)]
     public bool IsAvailable { get; }
     
     public bool IsFeatured { get; }
